@@ -1,14 +1,14 @@
 ---
 name: livechat-widget
-description: Add the Hibira Live Chat widget (chat.hibira.io) to a website or web app, in any framework, so visitors can chat with the business and its AI assistant. Use when the user wants a live chat, support chat or chat bubble on their site with Hibira Live Chat, an Intercom, Crisp or tawk.to alternative, or wants to open the chat from their own button.
+description: Add the Hibira Live Chat widget to a website or web app, in any framework, so visitors can chat with the business and its AI assistant. Use when the user wants a live chat, support chat or chat bubble on their site with Hibira Live Chat, an Intercom, Crisp or tawk.to alternative, or wants to open the chat from their own button.
 ---
 
 # Hibira Live Chat widget
 
-The widget is one plain script with no dependencies. It draws a chat button and panel in a shadow root (it cannot clash with the site's CSS), speaks the visitor's language (en, ja, ko, zh-TW, zh-CN, th, vi) and talks to `chat.hibira.io`.
+The widget is one plain script with no dependencies. It draws a chat button and panel in a shadow root (it cannot clash with the site's CSS), speaks the visitor's language (en, ja, ko, zh-TW, zh-CN, th, vi) and talks to `api.hibira.io/live-chat`.
 
 ```html
-<script src="https://chat.hibira.io/w/v1.js" data-workspace="ws_..." async></script>
+<script src="https://api.hibira.io/live-chat/w/v1.js" data-workspace="ws_..." async></script>
 ```
 
 ## Steps
@@ -17,8 +17,8 @@ The widget is one plain script with no dependencies. It draws a chat button and 
 2. **Allow the site.** In the same Widget settings, under "Sites the widget may run on", the user adds each origin the widget runs on, one per line (`https://shop.example.com`, and `http://localhost:3000` for development). The widget refuses any other site. You cannot do this for them; tell them exactly which origins to add.
 3. **Add the script once, on every page that should show the chat**, just before `</body>` or in the shared layout. Follow the project's way of adding third-party scripts:
    - Plain HTML, PHP, Rails, Django, Laravel Blade: the tag in the base layout.
-   - Next.js: `<Script src="https://chat.hibira.io/w/v1.js" data-workspace="ws_..." strategy="lazyOnload" />` from `next/script` in the root layout.
-   - Nuxt: `useHead({ script: [{ src: 'https://chat.hibira.io/w/v1.js', 'data-workspace': 'ws_...', async: true }] })` in `app.vue`.
+   - Next.js: `<Script src="https://api.hibira.io/live-chat/w/v1.js" data-workspace="ws_..." strategy="lazyOnload" />` from `next/script` in the root layout.
+   - Nuxt: `useHead({ script: [{ src: 'https://api.hibira.io/live-chat/w/v1.js', 'data-workspace': 'ws_...', async: true }] })` in `app.vue`.
    - SPA without SSR (Vite, CRA, Angular, Svelte): the tag in `index.html`.
    - Shopify theme: the tag in `layout/theme.liquid`, before `</body>`. WordPress: the theme's footer (or the site's header and footer scripts setting).
    The script ignores a second copy, but do not add it per component or per route.
@@ -35,7 +35,7 @@ The widget is one plain script with no dependencies. It draws a chat button and 
    }
    ```
    `{ topic: 'sales' }` marks a new conversation as a sales inquiry. `window.HibiraLiveChat.close()` closes the panel.
-6. **Content Security Policy.** If the site sends a CSP, allow `https://chat.hibira.io` in `script-src` and `connect-src`, plus `wss://*.hibira.io` for live messages. If the workspace turns on bot checks, also allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`. Put the page's nonce on the script tag; the widget reuses it for what it adds.
+6. **Content Security Policy.** If the site sends a CSP, allow `https://api.hibira.io` in `script-src`, `connect-src` and `img-src`, plus `wss://*.hibira.io` for live messages. If the workspace turns on bot checks, also allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`. Put the page's nonce on the script tag; the widget reuses it for what it adds.
 
 ## Verify
 
