@@ -21,13 +21,12 @@ Everything goes through the `illusion` MCP server. Its tools:
 
 ## 0. Connected?
 
-If the `illusion` tools are missing or answer `401`, the token is not set. Tell the person, in one short message:
+If the `illusion` tools are missing or answer `401`, the assistant hasn't signed in yet. Tell the person, in one short message:
 
-1. Open https://illusion.hibira.io/portal, go to **API**, and create a token with **Read and write** access.
-2. Put it in the environment, not in the chat or a file in the repository: `export ILLUSION_API_TOKEN=ilk_pat_…`
-3. Restart the assistant from that shell (in Claude Code, `/mcp` then shows `illusion` as connected).
+1. Sign in: in Claude Code run `/mcp`, pick `illusion` and choose **Authenticate** (other clients show a sign-in or Connect button for the server).
+2. On the page that opens, sign in to Illusion, keep **Allow creating** ticked (without it the assistant can look but not generate) and select **Allow**.
 
-Never ask for the token in chat, never write it into a file you commit, and never echo it back.
+If their client can't sign in, they can make a **Read and write** token on the portal's **API** page and send it as the `Authorization: Bearer` header in the client's MCP settings. Never ask for a token in chat, never write it into a file you commit, and never echo it back.
 
 ## 1. Pick the pipeline
 
@@ -83,7 +82,7 @@ Each error names its code and what to do. The usual ones:
 | `plan_no_video` | Video comes with a paid plan. |
 | `plan_queue_full` | A job is still running; you'll start this one when it ends (then do). |
 | `rate_limited` | Wait the `retry_after` seconds and try again yourself. |
-| `role_forbidden` | The token is read-only; they can make a read and write token on the **API** page. |
+| `role_forbidden` | Access is read-only; they can disconnect `illusion` on the portal's **API** page and sign in again with **Allow creating** ticked (or make a read and write token). |
 | `jobs_paused` | New jobs are paused for a short maintenance window; try again later. |
 
 A `failed` job returns its unused credits. Say what failed in one sentence and offer one concrete change (a simpler prompt, a different picture), not a list.
