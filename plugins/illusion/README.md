@@ -10,14 +10,7 @@ Your AI assistant, now with a studio. Ask in plain words for campaign scenes, pr
 
 ## Set up
 
-1. Open the [portal](https://illusion.hibira.io/portal), go to **API** and create a token with **Read and write** access (read only can look but not create).
-2. Keep it in your environment, never in a file you commit:
-
-   ```sh
-   export ILLUSION_API_TOKEN=ilk_pat_…
-   ```
-
-3. Install the plugin and start your assistant from that shell.
+Install the plugin. The first time your assistant uses Illusion, it opens a sign-in page: sign in to your Illusion account, choose what the assistant may do (**Allow creating** lets it generate) and select **Allow**. No token to copy. **Disconnect** on the portal's **API** page stops it at any time.
 
 ### Claude Code
 
@@ -26,7 +19,7 @@ claude plugin marketplace add hibira-io/agent-plugin
 claude plugin install hibira-illusion@hibira
 ```
 
-`/mcp` then shows `illusion` as connected.
+In Claude Code, `/mcp`, pick `illusion` and choose **Authenticate** to sign in.
 
 ### Codex CLI
 
@@ -42,11 +35,11 @@ git clone https://github.com/hibira-io/agent-plugin.git /tmp/hibira-agent-plugin
 cp -R /tmp/hibira-agent-plugin/plugins/illusion ~/.cursor/plugins/local/hibira-illusion
 ```
 
-and restart Cursor from a shell where `ILLUSION_API_TOKEN` is set.
+and restart Cursor; it asks you to sign in to `illusion` the first time.
 
 ### Other clients
 
-Copy `skills/` into your client's skills folder and add the MCP server `https://illusion.hibira.io/mcp` with the header `Authorization: Bearer <your token>`. The [setup guide](https://illusion.hibira.io/guides/ai-assistants) shows each client.
+Copy `skills/` into your client's skills folder and add the MCP server `https://illusion.hibira.io/mcp`; clients that support MCP sign-in open the sign-in page themselves. A client that can't sign in can send a token from the portal's **API** page as `Authorization: Bearer <your token>`. The [setup guide](https://illusion.hibira.io/guides/ai-assistants) shows each client.
 
 ## What it can do
 
@@ -72,4 +65,4 @@ Jobs are charged in credits like jobs from the studio, and they stay in your lib
 - **遊戲美術**（`/game-art`）：八方向行走角色、動畫序列、特效、UI 套件、成套道具圖示、自動拼接地圖塊、整張關卡地圖、會開的寶箱與門，附 Tiled、Godot 4、Unity、Aseprite 檔；先讀你的專案，讓每件美術都符合格子大小與風格。
 - **廣告素材**（`/ad-set`）：把你真實的商品放進情境、標籤一字不改，一次產出所有比例，也能做商品短片與附配音字幕的 Shorts／Reels／TikTok，整理成命名好的活動資料夾。絕不替你發布。
 
-在入口網站 **API** 頁建立「讀取與寫入」權杖，放進環境變數 `ILLUSION_API_TOKEN`（不要貼進對話或提交到 git），再安裝外掛：`claude plugin install hibira-illusion@hibira`。付費方案的作品可商用（含接案）。
+安裝外掛：`claude plugin install hibira-illusion@hibira`。助理第一次使用時會開啟登入頁面，登入 Illusion 帳號、勾選允許的事後按「允許」即可，不用複製權杖；隨時可在入口網站 **API** 頁中斷連線。付費方案的作品可商用（含接案）。
