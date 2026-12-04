@@ -114,7 +114,8 @@ jobs:
           if (!read('.agents/plugins/marketplace.json').plugins.some((p) => p.name === 'hibira-illusion')) errors.push('.agents/plugins/marketplace.json does not list hibira-illusion');
           const illMcp = read(`${ill}/.mcp.json`).mcpServers.illusion;
           if (illMcp?.url !== ILLUSION_URL) errors.push(`${ill}/.mcp.json: MCP URL ${illMcp?.url}, expected ${ILLUSION_URL}`);
-          if (illMcp?.headers?.Authorization !== 'Bearer ${ILLUSION_API_TOKEN}') errors.push(`${ill}/.mcp.json: Authorization must read the token from ILLUSION_API_TOKEN, never carry one`);
+          // Illusion signs in with OAuth (genai-studio site/mcp_oauth.py): no header, so never a token in the plugin.
+          if (illMcp?.headers) errors.push(`${ill}/.mcp.json: no headers; the server signs in with OAuth`);
           // Customer-facing text never names how Illusion is built.
           const BANNED = /comfy|qwen|\bwan\b|flux|stable diffusion|sdxl|seedance|byteplus|bedrock|\baws\b|\bs3\b|\bgpu\b|nvidia|lambda|open[- ]weights?|open models?|licen[cs]e of the model/i;
           const illFiles = ['README.md', 'skills/illusion-studio/SKILL.md', 'skills/game-art-assets/SKILL.md', 'skills/ad-creatives/SKILL.md', 'commands/game-art.md', 'commands/ad-set.md', '.claude-plugin/plugin.json'];
