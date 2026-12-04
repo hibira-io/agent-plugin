@@ -5,9 +5,9 @@ description: Connect a business's own admin panel or back office to Hibira Live 
 
 # Hibira Live Chat single sign-on
 
-The business's server signs a short-lived HS256 JWT with the workspace's SSO secret and sends the staff member's browser to `https://chat.hibira.io/sso/jwt?jwt=<token>&return_to=/inbox`. Live Chat checks it, creates the agent on their first visit (while a seat is free) and signs them in for 12 hours.
+The business's server signs a short-lived HS256 JWT with the workspace's SSO secret and sends the staff member's browser to `https://hibira.io/portal/live-chat/sso/jwt?jwt=<token>&return_to=/inbox`. Live Chat checks it, creates the agent on their first visit (while a seat is free) and signs them in for 12 hours.
 
-The `hibira-live-chat` MCP server (`https://chat.hibira.io/mcp`) signs in with OAuth as a Live Chat **owner or admin**. It is separate from the `hibira` server (hibira.io realtime apps).
+The `hibira-live-chat` MCP server (`https://api.hibira.io/live-chat/mcp`) signs in with OAuth as a Live Chat **owner or admin**. It is separate from the `hibira` server (hibira.io realtime apps).
 
 ## Steps
 

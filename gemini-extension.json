@@ -7,7 +7,7 @@
       "httpUrl": "https://hibira.io/mcp"
     },
     "hibira-live-chat": {
-      "httpUrl": "https://chat.hibira.io/mcp"
+      "httpUrl": "https://api.hibira.io/live-chat/mcp"
     },
     "gaya": {
       "httpUrl": "https://gaya.hibira.io/mcp"

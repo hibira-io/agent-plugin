@@ -6,7 +6,7 @@
     },
     "hibira-live-chat": {
       "type": "http",
-      "url": "https://chat.hibira.io/mcp"
+      "url": "https://api.hibira.io/live-chat/mcp"
     }
   }
 }

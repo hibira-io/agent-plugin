@@ -7,7 +7,7 @@ For store and event teams, not developers: run a sale day and read your customer
 | `sale-day-runbook` | `/sale-day` | Sets up the waiting room for a flash sale, ticket drop or launch, writes the team's runbook, opens the live waiting room panel at sale time, proposes rate changes, notices and sold-out, and keeps an eye on the Live Chat queue. Every change asks you first. |
 | `support-digest` | `/support-digest` | Yesterday's (or any period's) Live Chat in one sheet: conversations, solved by the assistant alone, handoffs, unanswered, first reply times, ratings, top questions, knowledge base gaps with ready-to-import answers, and chats that need follow-up. |
 
-It uses the Hibira MCP server (`https://hibira.io/mcp`, waiting rooms) and the Hibira Live Chat MCP server (`https://chat.hibira.io/mcp`). Both sign in with OAuth; there is no key to paste.
+It uses the Hibira MCP server (`https://hibira.io/mcp`, waiting rooms) and the Hibira Live Chat MCP server (`https://api.hibira.io/live-chat/mcp`). Both sign in with OAuth; there is no key to paste.
 
 Reading Live Chat conversations uses the Live Chat REST API with a **read** API key (Team and Business plans, created at https://hibira.io/portal/live-chat/developers). Keep it in an environment variable such as `HIBIRA_LIVECHAT_KEY`; the skills never ask for it in chat. Without a key, the digest falls back to the Reports page (Business) and the runbook asks the person on chat.
 

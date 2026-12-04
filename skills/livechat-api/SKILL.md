@@ -1,11 +1,11 @@
 ---
 name: livechat-api
-description: Connect a business's own systems to Hibira Live Chat (chat.hibira.io) with its REST API and webhooks - sync conversations to a CRM, let a bot reply, receive signed events for new chats, messages, closes and ratings - or change a workspace's settings, teams, business hours, saved replies, AI knowledge and webhooks with the hibira MCP server's livechat tools. Use when the user mentions the Live Chat API, Live Chat webhooks, Hibira-Signature, or managing Live Chat from code, CI or Terraform.
+description: Connect a business's own systems to Hibira Live Chat with its REST API and webhooks - sync conversations to a CRM, let a bot reply, receive signed events for new chats, messages, closes and ratings - or change a workspace's settings, teams, business hours, saved replies, AI knowledge and webhooks with the hibira MCP server's livechat tools. Use when the user mentions the Live Chat API, Live Chat webhooks, Hibira-Signature, or managing Live Chat from code, CI or Terraform.
 ---
 
 # Hibira Live Chat REST API and webhooks
 
-Base URL `https://api.hibira.io/live-chat/v1`, JSON in and out, `Authorization: Bearer <key>`. Conversations, ratings and webhooks need the workspace on the **Team plan or above**. Docs: https://chat.hibira.io/docs/#api and https://chat.hibira.io/docs/#webhooks.
+Base URL `https://api.hibira.io/live-chat/v1`, JSON in and out, `Authorization: Bearer <key>`. Conversations, ratings and webhooks need the workspace on the **Team plan or above**. Docs: https://hibira.io/live-chat/docs#api and https://hibira.io/live-chat/docs#webhooks.
 
 ## Pick the credential
 

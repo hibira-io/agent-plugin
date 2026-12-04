@@ -27,7 +27,7 @@ jobs:
           import { readFileSync, existsSync } from 'node:fs';
 
           const MCP_URL = 'https://hibira.io/mcp';
-          const LIVE_CHAT_URL = 'https://chat.hibira.io/mcp';
+          const LIVE_CHAT_URL = 'https://api.hibira.io/live-chat/mcp';
           const GAYA_URL = 'https://gaya.hibira.io/mcp';
           const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
           const errors = [];
