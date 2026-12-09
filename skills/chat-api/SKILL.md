@@ -30,7 +30,7 @@ Conversation IDs are yours (1–128 of `A-Z a-z 0-9 _ - = @ , . ;`), such as `or
 ## Client side
 
 ```js
-const pusher = new Pusher(KEY, { cluster, wsHost, userAuthentication: { endpoint: '/pusher/user-auth' } });
+const pusher = new Pusher('YOUR_APP_KEY', { cluster, wsHost, userAuthentication: { endpoint: '/pusher/user-auth' } });
 pusher.signin();
 pusher.user.bind('chat.message', ({ conversation_id, message }) => render(conversation_id, message));
 pusher.user.bind('chat.read', ({ conversation_id, user_id, read_seq }) => markRead(conversation_id, user_id, read_seq));

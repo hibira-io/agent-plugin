@@ -28,7 +28,8 @@ Always pass host, port and TLS. The libraries default to pusher.com and silently
 ```js
 import Pusher from 'pusher-js';
 
-const pusher = new Pusher(import.meta.env.VITE_HIBIRA_KEY, {
+// YOUR_APP_KEY comes from the project's env config (the key is public; the secret is not)
+const pusher = new Pusher('YOUR_APP_KEY', {
   cluster: 'hkg',
   wsHost: 'ws.hibira.io',
   wsPort: 443,
@@ -42,10 +43,11 @@ const pusher = new Pusher(import.meta.env.VITE_HIBIRA_KEY, {
 ```js
 // server
 const Pusher = require('pusher');
+// Load these from the server's env config, never from source code.
 const hibira = new Pusher({
-  appId: process.env.HIBIRA_APP_ID,
-  key: process.env.HIBIRA_KEY,
-  secret: process.env.HIBIRA_SECRET,
+  appId: 'YOUR_APP_ID',
+  key: 'YOUR_APP_KEY',
+  secret: 'YOUR_APP_SECRET',
   host: 'ws.hibira.io',
   port: '443',
   useTLS: true,

@@ -21,7 +21,7 @@ If the Hibira MCP server is connected, `get_integration_guide` also has the push
 ```js
 import { Client } from '@hibira-io/push-web';
 
-const push = new Client({ instanceId: import.meta.env.VITE_HIBIRA_PUSH_INSTANCE });
+const push = new Client({ instanceId: 'YOUR_PUSH_INSTANCE_ID' }); // from the project's env config
 await push.start();
 await push.addDeviceInterest('news');
 ```
