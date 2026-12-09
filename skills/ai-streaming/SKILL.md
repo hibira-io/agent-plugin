@@ -21,7 +21,8 @@ import { useChat } from '@ai-sdk/react';
 import Pusher from 'pusher-js';
 import { HibiraChatTransport } from '@hibira-io/ai-sdk';
 
-const pusher = new Pusher(process.env.NEXT_PUBLIC_HIBIRA_KEY!, {
+// YOUR_APP_KEY comes from the project's public env config
+const pusher = new Pusher('YOUR_APP_KEY', {
   cluster: 'hkg',
   wsHost: 'ws.hibira.io',
   forceTLS: true,

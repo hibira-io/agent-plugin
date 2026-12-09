@@ -1,0 +1,71 @@
+name: claude-directory
+# Builds the `claude-directory` branch: the Hibira plugin alone, as the Claude
+# plugin directory (claude.ai/directory) reads it. This repository's root also
+# carries Codex, Cursor, Gemini, ChatGPT and LobeHub manifests and three more
+# plugins (with hooks and commands), which the directory refuses from a publisher
+# that isn't a Verified organization. The directory submission tracks this branch.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: claude-directory-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Assemble the plugin
+        run: |
+          set -euo pipefail
+          OUT=dist/claude-directory
+          rm -rf "$OUT" && mkdir -p "$OUT/.claude-plugin" "$OUT/skills"
+          cp .claude-plugin/plugin.json .claude-plugin/icon.png "$OUT/.claude-plugin/"
+          cp .mcp.json "$OUT/.mcp.json"
+          cp .github/claude-directory/README.md "$OUT/README.md"
+          cp LICENSE "$OUT/LICENSE.md"
+          # approval-before-risky-actions installs the hooks plugin with a
+          # download-and-run command; it ships with hibira-approval-hooks instead.
+          for s in skills/*/; do
+            name=$(basename "$s")
+            [ "$name" = approval-before-risky-actions ] && continue
+            cp -R "$s" "$OUT/skills/$name"
+          done
+          # Only Markdown, JSON and PNG go to the directory.
+          bad=$(find "$OUT" -type f ! -name '*.md' ! -name '*.json' ! -name '*.png' -print)
+          if [ -n "$bad" ]; then echo "unexpected files: $bad"; exit 1; fi
+          # No sample code may read a credential from the user's machine.
+          if grep -rnE 'process\.env|import\.meta\.env|\$[A-Z_]*(KEY|TOKEN|SECRET)' "$OUT"; then
+            echo 'a skill reads a credential from the environment; use a YOUR_... placeholder'; exit 1
+          fi
+          if grep -rn 'npx ' "$OUT"; then echo 'download-and-run command in the directory build'; exit 1; fi
+          find "$OUT" -type f | sort
+      - run: npx -y @anthropic-ai/claude-code plugin validate dist/claude-directory
+      - name: Push the claude-directory branch
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SRC_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          cd dist/claude-directory
+          git init -q -b claude-directory
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          tree=$(git write-tree)
+          # Push only when the plugin changed: every new commit is a new version to the directory.
+          if git fetch -q --depth 1 "$REPO" claude-directory 2>/dev/null; then
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then echo 'unchanged'; exit 0; fi
+            commit=$(git commit-tree "$tree" -p FETCH_HEAD -m "Hibira plugin for the Claude directory, built from ${SRC_SHA}")
+          else
+            commit=$(git commit-tree "$tree" -m "Hibira plugin for the Claude directory, built from ${SRC_SHA}")
+          fi
+          git push "$REPO" "$commit:refs/heads/claude-directory"
