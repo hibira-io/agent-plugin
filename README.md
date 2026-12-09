@@ -13,6 +13,7 @@ Hibira for AI coding agents: the [Hibira MCP server](https://hibira.io/mcp-serve
 | Codex CLI | ✅ | ✅ | [Marketplace](#codex-cli) |
 | GitHub Copilot CLI | ✅ | ✅ | [Marketplace](#github-copilot-cli) |
 | Gemini CLI | ✅ | ✅ | [Extension](#gemini-cli) |
+| Antigravity (CLI, IDE, app) | ✅ | ✅ | [Plugin](#antigravity) |
 | Cursor | ✅ | ✅ | [Plugin or one click](#cursor) |
 | VS Code (Copilot Chat) | ✅ | ✅ | [Plugin or one click](#vs-code) |
 | OpenCode | ✅ | ✅ | [Config](#opencode) |
@@ -20,6 +21,7 @@ Hibira for AI coding agents: the [Hibira MCP server](https://hibira.io/mcp-serve
 | Windsurf, Cline, Kilo, Amp, Continue, … | ✅ | ✅ | [`npx skills` + MCP URL](#other-agents) |
 | ChatGPT | ✅ | ✅ | [Plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6af301f5f7c08191b8b2f2581e9bb44d) |
 | Claude.ai | — | ✅ | [Custom connector](https://hibira.io/mcp-connectors) |
+| Gemini app, Gemini Enterprise | — | ✅ | [Custom app or MCP data store](https://hibira.io/mcp-connectors#gemini) |
 
 The MCP server signs in with OAuth. There is no API key to paste: the first Hibira tool call (or the client's MCP login command) opens a Hibira consent page, where you choose read only or read and write, and which apps the agent may use.
 
@@ -55,7 +57,25 @@ copilot plugin install hibira@hibira
 gemini extensions install https://github.com/hibira-io/agent-plugin
 ```
 
-Then `/mcp auth hibira` inside Gemini CLI.
+Then run `gemini`, type `/mcp auth hibira` and approve on the Hibira page that opens. The extension adds the three MCP servers, the skills and `GEMINI.md`, which tells Gemini when to use which Hibira tool and how to keep app secrets out of code. It is also listed in the [Gemini CLI extensions gallery](https://geminicli.com/extensions/).
+
+MCP only, without the extension:
+
+```sh
+gemini mcp add --transport http --scope user hibira https://hibira.io/mcp
+```
+
+### Antigravity
+
+Antigravity CLI, the Antigravity IDE and the Antigravity app install the same plugin:
+
+```sh
+agy plugin install https://github.com/hibira-io/agent-plugin/tree/antigravity
+```
+
+Then type `/mcp`, pick `hibira` (marked **Auth Needed**), choose **Authenticate** and approve on the Hibira page. The `antigravity` branch is built from `main` by `.github/workflows/antigravity.yml`: the plugin alone, with `plugin.json`, `mcp_config.json`, `rules/hibira.md` and the skills. If you already installed the Gemini CLI extension, `agy plugin import gemini` converts it.
+
+MCP only: `agy mcp add hibira https://hibira.io/mcp`, or add `{ "mcpServers": { "hibira": { "serverUrl": "https://hibira.io/mcp" } } }` to `~/.gemini/config/mcp_config.json`.
 
 ### Cursor
 
@@ -177,7 +197,8 @@ No plugin? Paste the short rules snippet from [hibira.io/mcp-server](https://hib
 | `.claude-plugin/` | Claude Code plugin and marketplace (also read by Copilot CLI and VS Code) |
 | `.codex-plugin/`, `.agents/plugins/` | Codex plugin and marketplace |
 | `.cursor-plugin/` | Cursor plugin |
-| `gemini-extension.json` | Gemini CLI extension |
+| `gemini-extension.json`, `GEMINI.md` | Gemini CLI extension and its context file |
+| `.antigravity-plugin/plugin.json`, `mcp_config.json` | Antigravity plugin (the `antigravity` branch is built from these, `GEMINI.md` and `skills/`) |
 | `plugin.json`, `mcp.json` | Agent Plugins manifest |
 | `openai/submission.json` | ChatGPT plugin directory review data (test cases, release notes, translations) |
 | `lobehub/lhm.plugin.json` | [LobeHub MCP marketplace](https://lobehub.com/mcp) listing (`npx -y @lobehub/market-cli plugin publish https://github.com/hibira-io/agent-plugin --dir lobehub`) |
@@ -194,4 +215,4 @@ MIT
 
 ### 中文摘要
 
-Hibira 的 AI 編程助手外掛：接上 Hibira MCP 伺服器（OAuth 登入，不需 API key），並附 16 個技能，讓助手能在你的專案裡接上即時頻道、推播、AI 串流、人工審核、聊天（Chat API）與排隊等候室（建立、開放、暫停、售罄、放行，並在任何框架裡驗證 pass），也能協助從 Pusher 遷移。另含 Hibira 即時客服的 MCP 伺服器（`https://api.hibira.io/live-chat/mcp`），可幫你把自家後台接上即時客服的單一登入，讓客服從後台直接打開收件匣；它看不到你的 SSO 密鑰。新技能可把即時客服小工具裝到任何網站，並把你的 FAQ 和說明頁整理成知識庫 JSON 檔一鍵匯入；`livechat-api` 技能教助手用即時客服的 REST API 與帶簽章的 Webhook 串接 CRM、機器人，並用程式碼管理設定。也含 Gaya 的 MCP 伺服器（`https://gaya.hibira.io/mcp`），可請一群 AI 角色討論問題或評估文案、命名與定價，帶回結論和房間連結。另有 `hibira-approval-hooks` 外掛：讓 Claude Code、Codex、Cursor 執行 `rm -rf`、`git push --force`、部署、`terraform apply`、發佈套件、資料庫寫入等不可逆指令前，先送到 Hibira Approvals 工作區等另一個人在手機上核准；新技能 `approval-before-risky-actions` 教助手何時該先請人核准、被擋下時該怎麼做。另有 `hibira-illusion` 外掛：接上 Hibira Illusion，用一句話做出商品情境圖（商品像素不變）、可直接放進 Tiled／Godot／Unity 的遊戲美術、短片與直式短影音，成品直接存進你的專案；第一次使用時在開啟的頁面登入並允許即可，不用權杖。沒有外掛的話，可到 hibira.io/mcp-server 複製一段規則貼進 CLAUDE.md、AGENTS.md 或 Cursor 規則。支援 Claude Code、Codex、Copilot CLI、Gemini CLI、Cursor、VS Code、OpenCode、Zed（在 `context_servers` 填 MCP 網址即可，Zed 會用 OAuth 登入），其他工具可用 `npx skills add hibira-io/agent-plugin` 加上 MCP 網址 `https://hibira.io/mcp`。Hibira 已上架 ChatGPT 外掛目錄（https://chatgpt.com/plugins/plugin_asdk_app_6af301f5f7c08191b8b2f2581e9bb44d）；上傳用 ZIP 由 GitHub Actions 的 check 工作流程產生（只含 `hibira` 一個 MCP 伺服器）。`lobehub/lhm.plugin.json` 是 LobeHub MCP 市集的上架資料。
+Hibira 的 AI 編程助手外掛：接上 Hibira MCP 伺服器（OAuth 登入，不需 API key），並附 16 個技能，讓助手能在你的專案裡接上即時頻道、推播、AI 串流、人工審核、聊天（Chat API）與排隊等候室（建立、開放、暫停、售罄、放行，並在任何框架裡驗證 pass），也能協助從 Pusher 遷移。另含 Hibira 即時客服的 MCP 伺服器（`https://api.hibira.io/live-chat/mcp`），可幫你把自家後台接上即時客服的單一登入，讓客服從後台直接打開收件匣；它看不到你的 SSO 密鑰。新技能可把即時客服小工具裝到任何網站，並把你的 FAQ 和說明頁整理成知識庫 JSON 檔一鍵匯入；`livechat-api` 技能教助手用即時客服的 REST API 與帶簽章的 Webhook 串接 CRM、機器人，並用程式碼管理設定。也含 Gaya 的 MCP 伺服器（`https://gaya.hibira.io/mcp`），可請一群 AI 角色討論問題或評估文案、命名與定價，帶回結論和房間連結。另有 `hibira-approval-hooks` 外掛：讓 Claude Code、Codex、Cursor 執行 `rm -rf`、`git push --force`、部署、`terraform apply`、發佈套件、資料庫寫入等不可逆指令前，先送到 Hibira Approvals 工作區等另一個人在手機上核准；新技能 `approval-before-risky-actions` 教助手何時該先請人核准、被擋下時該怎麼做。另有 `hibira-illusion` 外掛：接上 Hibira Illusion，用一句話做出商品情境圖（商品像素不變）、可直接放進 Tiled／Godot／Unity 的遊戲美術、短片與直式短影音，成品直接存進你的專案；第一次使用時在開啟的頁面登入並允許即可，不用權杖。沒有外掛的話，可到 hibira.io/mcp-server 複製一段規則貼進 CLAUDE.md、AGENTS.md 或 Cursor 規則。支援 Claude Code、Codex、Copilot CLI、Gemini CLI（擴充功能已附 `GEMINI.md`，並列在 Gemini CLI 擴充功能目錄）、Antigravity（CLI、IDE、App；`agy plugin install https://github.com/hibira-io/agent-plugin/tree/antigravity`，`antigravity` 分支由 CI 從 main 產生）、Cursor、VS Code、OpenCode、Zed（在 `context_servers` 填 MCP 網址即可，Zed 會用 OAuth 登入），其他工具可用 `npx skills add hibira-io/agent-plugin` 加上 MCP 網址 `https://hibira.io/mcp`。Hibira 已上架 ChatGPT 外掛目錄（https://chatgpt.com/plugins/plugin_asdk_app_6af301f5f7c08191b8b2f2581e9bb44d）；上傳用 ZIP 由 GitHub Actions 的 check 工作流程產生（只含 `hibira` 一個 MCP 伺服器）。`lobehub/lhm.plugin.json` 是 LobeHub MCP 市集的上架資料。

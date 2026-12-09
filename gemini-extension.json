@@ -1,16 +1,20 @@
 {
   "name": "hibira",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Hibira realtime for Gemini CLI: the Hibira MCP server plus skills for wiring channels, push notifications, AI streaming, human approvals, waiting rooms and the Chat API into your app, adding the Live Chat widget and knowledge base, and asking a Gaya panel for a second opinion.",
+  "contextFileName": "GEMINI.md",
   "mcpServers": {
     "hibira": {
-      "httpUrl": "https://hibira.io/mcp"
+      "type": "http",
+      "url": "https://hibira.io/mcp"
     },
     "hibira-live-chat": {
-      "httpUrl": "https://api.hibira.io/live-chat/mcp"
+      "type": "http",
+      "url": "https://api.hibira.io/live-chat/mcp"
     },
     "gaya": {
-      "httpUrl": "https://gaya.hibira.io/mcp"
+      "type": "http",
+      "url": "https://gaya.hibira.io/mcp"
     }
   }
 }
