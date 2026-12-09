@@ -39,6 +39,7 @@ jobs:
             '.codex-plugin/plugin.json': read('.codex-plugin/plugin.json').version,
             'gemini-extension.json': read('gemini-extension.json').version,
             'plugin.json': read('plugin.json').version,
+            '.antigravity-plugin/plugin.json': read('.antigravity-plugin/plugin.json').version,
           };
           for (const [file, v] of Object.entries(versions)) {
             if (v !== version) errors.push(`${file}: version ${v}, expected ${version}`);
@@ -47,7 +48,8 @@ jobs:
           const urls = {
             '.mcp.json': read('.mcp.json').mcpServers.hibira?.url,
             'mcp.json': read('mcp.json').mcpServers.hibira?.url,
-            'gemini-extension.json': read('gemini-extension.json').mcpServers.hibira?.httpUrl,
+            'gemini-extension.json': read('gemini-extension.json').mcpServers.hibira?.url,
+            'mcp_config.json': read('mcp_config.json').mcpServers.hibira?.serverUrl,
           };
           for (const [file, u] of Object.entries(urls)) {
             if (u !== MCP_URL) errors.push(`${file}: MCP URL ${u}, expected ${MCP_URL}`);
@@ -56,7 +58,8 @@ jobs:
           const liveChat = {
             '.mcp.json': read('.mcp.json').mcpServers['hibira-live-chat']?.url,
             'mcp.json': read('mcp.json').mcpServers['hibira-live-chat']?.url,
-            'gemini-extension.json': read('gemini-extension.json').mcpServers['hibira-live-chat']?.httpUrl,
+            'gemini-extension.json': read('gemini-extension.json').mcpServers['hibira-live-chat']?.url,
+            'mcp_config.json': read('mcp_config.json').mcpServers['hibira-live-chat']?.serverUrl,
           };
           for (const [file, u] of Object.entries(liveChat)) {
             if (u !== LIVE_CHAT_URL) errors.push(`${file}: Live Chat MCP URL ${u}, expected ${LIVE_CHAT_URL}`);
@@ -65,7 +68,8 @@ jobs:
           const gaya = {
             '.mcp.json': read('.mcp.json').mcpServers.gaya?.url,
             'mcp.json': read('mcp.json').mcpServers.gaya?.url,
-            'gemini-extension.json': read('gemini-extension.json').mcpServers.gaya?.httpUrl,
+            'gemini-extension.json': read('gemini-extension.json').mcpServers.gaya?.url,
+            'mcp_config.json': read('mcp_config.json').mcpServers.gaya?.serverUrl,
           };
           for (const [file, u] of Object.entries(gaya)) {
             if (u !== GAYA_URL) errors.push(`${file}: Gaya MCP URL ${u}, expected ${GAYA_URL}`);
@@ -123,6 +127,13 @@ jobs:
             const hit = readFileSync(`${ill}/${f}`, 'utf8').match(BANNED);
             if (hit) errors.push(`${ill}/${f}: names "${hit[0]}"; Illusion's customer text never names its models, hosting or hardware`);
           }
+
+          // Gemini CLI loads GEMINI.md as the extension's context; Antigravity needs its logo.
+          if (read('gemini-extension.json').contextFileName !== 'GEMINI.md' || !existsSync('GEMINI.md')) errors.push('gemini-extension.json: contextFileName must be GEMINI.md, and the file must exist');
+          const ag = read('.antigravity-plugin/plugin.json');
+          for (const k of ['name', 'displayName', 'description', 'version', 'logo', 'author']) if (!ag[k]) errors.push(`.antigravity-plugin/plugin.json: ${k} is required for the Antigravity Marketplace`);
+          if (ag.logo && !existsSync(ag.logo)) errors.push(`.antigravity-plugin/plugin.json: logo ${ag.logo} is missing`);
+          if ((ag.suggestedPrompts ?? []).length > 3) errors.push('.antigravity-plugin/plugin.json: at most 3 suggestedPrompts');
 
           for (const p of ['assets/icon.png', '.claude-plugin/icon.png', 'plugins/merchant-ops/.claude-plugin/icon.png', 'plugins/approval-hooks/.claude-plugin/icon.png', 'plugins/illusion/.claude-plugin/icon.png']) {
             if (!existsSync(p)) errors.push(`${p} is missing`);

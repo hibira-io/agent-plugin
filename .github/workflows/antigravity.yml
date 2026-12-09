@@ -1,0 +1,67 @@
+name: antigravity
+# Builds the `antigravity` branch: the Hibira plugin alone, laid out the way
+# Google Antigravity reads a plugin (plugin.json and mcp_config.json at the
+# root, rules/ and skills/). The repository root also carries Claude, Codex,
+# Cursor, Gemini CLI and Agent Plugins files, which `agy plugin validate
+# --strict` reports as never loaded; the Antigravity Marketplace wants a
+# plugin with no warnings, so the submission and the install command track
+# this branch. The rule is GEMINI.md (the Gemini CLI extension's context)
+# with the frontmatter Antigravity needs.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: antigravity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Assemble the plugin
+        run: |
+          set -euo pipefail
+          OUT=dist/antigravity
+          rm -rf "$OUT" && mkdir -p "$OUT/skills" "$OUT/rules" "$OUT/assets"
+          cp .antigravity-plugin/plugin.json "$OUT/plugin.json"
+          cp mcp_config.json "$OUT/mcp_config.json"
+          cp assets/icon.png "$OUT/assets/icon.png"
+          cp .github/antigravity/README.md "$OUT/README.md"
+          cp LICENSE "$OUT/LICENSE"
+          cp -R skills/. "$OUT/skills/"
+          {
+            printf -- '---\ntrigger: model_decision\ndescription: Use when the task involves Hibira (realtime channels, Pusher-compatible WebSockets, push notifications, approvals, waiting rooms, Chat API, Live Chat or Gaya) or the hibira MCP tools.\n---\n\n'
+            cat GEMINI.md
+          } > "$OUT/rules/hibira.md"
+          bad=$(find "$OUT" -type f ! -name '*.md' ! -name '*.json' ! -name '*.png' ! -name LICENSE -print)
+          if [ -n "$bad" ]; then echo "unexpected files: $bad"; exit 1; fi
+          find "$OUT" -type f | sort
+      - name: Validate with Antigravity CLI (strict)
+        run: |
+          set -euo pipefail
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          "$HOME/.local/bin/agy" plugin validate dist/antigravity --strict
+      - name: Push the antigravity branch
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SRC_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          cd dist/antigravity
+          git init -q -b antigravity
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          tree=$(git write-tree)
+          if git fetch -q --depth 1 "$REPO" antigravity 2>/dev/null; then
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then echo 'unchanged'; exit 0; fi
+            commit=$(git commit-tree "$tree" -p FETCH_HEAD -m "Hibira plugin for Antigravity, built from ${SRC_SHA}")
+          else
+            commit=$(git commit-tree "$tree" -m "Hibira plugin for Antigravity, built from ${SRC_SHA}")
+          fi
+          git push "$REPO" "$commit:refs/heads/antigravity"
