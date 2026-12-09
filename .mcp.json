@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "hibira": {
+      "type": "http",
+      "url": "https://hibira.io/mcp"
+    },
+    "hibira-live-chat": {
+      "type": "http",
+      "url": "https://api.hibira.io/live-chat/mcp"
+    },
+    "gaya": {
+      "type": "http",
+      "url": "https://gaya.hibira.io/mcp"
+    }
+  }
+}
