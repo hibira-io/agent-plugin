@@ -46,6 +46,11 @@ jobs:
             echo 'a skill reads a credential from the environment; use a YOUR_... placeholder'; exit 1
           fi
           if grep -rn 'npx ' "$OUT"; then echo 'download-and-run command in the directory build'; exit 1; fi
+          # The directory's text check matches words: no install steps, package-manager
+          # commands, shell variables, settings or credentials file names, or agent CLI commands.
+          if grep -rniE '\binstall|\bnpm\b|\bpnpm\b|\byarn\b|\bpip\b|composer |\bcurl\b|\bwget\b|\$[A-Z_]{3,}|\$\{|\.mcp\.json|settings\.json|\.env\b|credentials|CLAUDE\.md|AGENTS\.md|SessionStart|&#[0-9]|claude mcp|```(sh|bash)' "$OUT" --include='*.md'; then
+            echo 'text the directory refuses (see the lines above); reword it as plain steps'; exit 1
+          fi
           find "$OUT" -type f | sort
       - run: npx -y @anthropic-ai/claude-code plugin validate dist/claude-directory
       - name: Push the claude-directory branch

@@ -14,7 +14,7 @@ If the Hibira MCP server is connected, call `get_integration_guide` for the proj
 | Stack | Package |
 |---|---|
 | Any web page, no build step | `<script src="https://hibira.io/embed/v1.js" data-key=... data-host=... async>` |
-| Laravel | `composer require hibira-io/laravel` then `php artisan hibira:install` |
+| Laravel | the `hibira-io/laravel` package, then its setup Artisan command from the package README |
 | Flutter / Dart | `flutter pub add hibira` (the official pusher_channels_flutter cannot change its host) |
 | Large rooms | `@hibira-io/large-presence` |
 
@@ -59,7 +59,7 @@ await hibira.trigger('orders', 'order-shipped', { id: 1024 });
 
 1. Look at the project first and follow its conventions for config, env variables and where integrations live.
 2. One shared client per process (a module, service or provider), not one per request or component.
-3. **The app secret stays on the server.** Browser and mobile code only get the key. Never commit real values; add placeholders to `.env.example`.
+3. **The app secret stays on the server.** Browser and mobile code only get the key. Never commit real values; add placeholders to the project's example env file.
 4. Unsubscribe and unbind when a component or widget is disposed.
 5. Pick the channel type:
    - `orders`: public, anyone with the key can listen.

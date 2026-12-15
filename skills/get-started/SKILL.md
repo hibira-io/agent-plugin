@@ -1,11 +1,11 @@
 ---
 name: get-started
-description: First-run setup for Hibira. Use right after the plugin is installed, or when the user asks how to start with Hibira: sign in to the Hibira MCP server, pick or create an app, and send a first test event so they see realtime working.
+description: First-run setup for Hibira. Use right after the plugin is added, or when the user asks how to start with Hibira: sign in to the Hibira MCP server, pick or create an app, and send a first test event so they see realtime working.
 ---
 
 # Get started with Hibira
 
-Hibira is hosted realtime for apps: Pusher-compatible WebSocket channels, push notifications, human approvals and virtual waiting rooms. This skill takes a new user from "installed" to "first event delivered" in a few minutes.
+Hibira is hosted realtime for apps: Pusher-compatible WebSocket channels, push notifications, human approvals and virtual waiting rooms. This skill takes a new user from "just added" to "first event delivered" in a few minutes.
 
 ## 1. Sign in
 

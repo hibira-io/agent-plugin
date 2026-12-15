@@ -2,13 +2,9 @@
 
 The Hibira plugin for Claude Code: the [Hibira MCP server](https://hibira.io/mcp-server), the Hibira Live Chat and Gaya MCP servers, and skills that teach Claude to wire Hibira realtime channels, push notifications, AI streaming, human approvals, in-app chat (Chat API), virtual waiting rooms and the Live Chat widget into your app.
 
-## Install
+## Getting started
 
-```
-/plugin install hibira --marketplace hibira-io/agent-plugin
-```
-
-All three MCP servers sign in with OAuth. There is no API key to paste: run `/mcp`, pick a server and sign in. On the Hibira consent page you choose read only or read and write, and which apps Claude may use. You can revoke access at any time in the Hibira portal.
+Add the plugin from the Claude plugin directory. All three MCP servers sign in with OAuth. There is no API key to paste: open the MCP server list, pick a server and sign in. On the Hibira consent page you choose read only or read and write, and which apps Claude may use. You can revoke access at any time in the Hibira portal.
 
 ## What's inside
 
@@ -24,6 +20,6 @@ All three MCP servers sign in with OAuth. There is no API key to paste: run `/mc
 - Guides: https://hibira.io/guides/agent-plugin
 - Privacy policy: https://hibira.io/legal/privacy
 - Support: support@hibira.io
-- Source: https://github.com/hibira-io/agent-plugin (this branch is built from `main` by `.github/workflows/claude-directory.yml`)
+- Source: https://github.com/hibira-io/agent-plugin
 
 License: MIT.
