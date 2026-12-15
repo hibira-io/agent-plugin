@@ -46,7 +46,7 @@ Look at the project first and pick the matching way in:
 
 | Stack | How |
 |---|---|
-| Next.js / Vercel middleware, Cloudflare Workers, Deno, Bun | `npm install @hibira-io/waiting-room`, then `protect(request, { appKey, secret, room })` from `@hibira-io/waiting-room/server`; it returns a response to send (redirect or 403) or `null` to continue |
+| Next.js / Vercel middleware, Cloudflare Workers, Deno, Bun | add the `@hibira-io/waiting-room` package, then `protect(request, { appKey, secret, room })` from `@hibira-io/waiting-room/server`; it returns a response to send (redirect or 403) or `null` to continue |
 | Express / Node | `expressWaitingRoom({ appKey, secret, room })` from the same package; `req.hibiraPass` holds the pass |
 | Laravel, Rails, Django, Spring Boot, .NET, NestJS, Symfony, WordPress, Shopify… | Use Hibira's package for that framework if https://hibira.io/guides/waiting-room lists one; otherwise write a small middleware that does the steps below |
 

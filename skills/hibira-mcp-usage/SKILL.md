@@ -7,7 +7,7 @@ description: How and when to use the Hibira MCP server (hibira.io/mcp) safely. U
 
 This plugin registers one remote MCP server, `hibira`, at `https://hibira.io/mcp`. It signs in with OAuth: the first call opens a Hibira consent page in the browser, where the user picks read only or read and write and which apps the agent may touch. You never pass a key or token in tool parameters.
 
-If the Hibira tools are missing from your tool list, the server is not connected. Ask the user to run `/mcp` and sign in to `hibira`, or add it by hand with `claude mcp add --transport http hibira https://hibira.io/mcp`. Without it, fall back to the other skills and https://hibira.io/guides.
+If the Hibira tools are missing from your tool list, the server is not connected. Ask the user to sign in to the `hibira` server from their app's MCP or connector list (address `https://hibira.io/mcp`). Without it, fall back to the other skills and https://hibira.io/guides.
 
 ## Tools
 
@@ -57,7 +57,7 @@ In hosts that show MCP Apps (Claude, ChatGPT) these tools open a live panel next
 
 1. `list_apps`. If there is no suitable app, confirm with the user, then `create_app`.
 2. `get_integration_guide` with the SDK that matches the project (look at the project first: Laravel, Next.js, Flutter...). Follow its prompt; it already holds the right host, port, TLS setting and cluster.
-3. Write the code. Put the app ID, key and host in the project's env config and add placeholders to `.env.example`.
+3. Write the code. Put the app ID, key and host in the project's env config and add placeholders to the project's example env file.
 4. `send_test_event` (or `publish_event`) on a channel the code subscribes to, and `watch_debug_events` to confirm the client connected and received it.
 
 ## Typical flow: debug "my client gets nothing"
@@ -69,9 +69,9 @@ In hosts that show MCP Apps (Claude, ChatGPT) these tools open a live panel next
 
 ## Safety
 
-- **Secrets.** `create_app` and `rotate_app_secret` return the app secret once. Write it straight into a git-ignored env file (for example `.env.local`) or the secret store the old one came from, and never print it in chat, commit it, or put it in client-side code. Other tools never return secrets; if the user lost theirs, rotate it.
+- **Secrets.** `create_app` and `rotate_app_secret` return the app secret once. Write it straight into a git-ignored env file or the secret store the old one came from, and never print it in chat, commit it, or put it in client-side code. Other tools never return secrets; if the user lost theirs, rotate it.
 - **Destructive tools need the user's yes and the app's name.** `delete_app` and `rotate_app_secret` take `confirm`, which must be the app's exact name. Before calling them, tell the user which app (name and ID from `list_apps`) and what will happen, and wait for them to agree. Never guess the app, never delete or rotate an app the user did not ask about, and if `confirm` is rejected, stop and ask instead of retrying with another name.
-  - `delete_app` cannot be undone: the key and secret stop working and clients can no longer connect. Afterwards, remove the app's credentials from the project's env files.
+  - `delete_app` cannot be undone: the key and secret stop working and clients can no longer connect. Afterwards, remove the app's keys from the project's env files.
   - `rotate_app_secret` with the default grace period keeps the old secret working for 24 hours; update every server's `PUSHER_APP_SECRET` and redeploy within it. `grace_minutes: 0` breaks every server still on the old secret at once, so use it only when the user asks (for example, a leaked secret).
 - **Writes cost quota.** `send_test_event`, `publish_event` and `send_push` count toward the plan's daily limits. Do not loop them. Tool calls are rate limited (about 5 per second per token).
 - **Confirm before acting on production.** Ask before `create_app`, before `update_app` on an app that is in use (disabling an app or narrowing allowed origins drops live clients), and before `send_push` to real users.

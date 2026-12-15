@@ -9,9 +9,7 @@ description: Stream Vercel AI SDK chat answers over Hibira channels with @hibira
 
 What it gives: answers survive dropped connections, `useChat({ resume: true })` picks up an answer still being written after a reload (no Redis or stream store), and every tab subscribed to the chat sees it. Resume needs **channel history**, on Hobby plans and up, turned on in the app's settings.
 
-```sh
-npm install @hibira-io/ai-sdk pusher-js pusher
-```
+Add the `@hibira-io/ai-sdk`, `pusher-js` and `pusher` packages to the project.
 
 ## Client
 
@@ -37,7 +35,7 @@ The transport subscribes to `private-ai-chat-{chatId}` (override with `channel: 
 
 ## Server
 
-In the chat route, start `streamText` and hand its UI message stream to `publishUIMessageStream` from `@hibira-io/ai-sdk/server` with a server-side `pusher` client; in Next.js wrap the work in `after()` so the route returns at once. Read the package README for the exact signature of the installed version rather than guessing.
+In the chat route, start `streamText` and hand its UI message stream to `publishUIMessageStream` from `@hibira-io/ai-sdk/server` with a server-side `pusher` client; in Next.js wrap the work in `after()` so the route returns at once. Read the package README for the exact signature of the version in the project rather than guessing.
 
 ## Rules
 

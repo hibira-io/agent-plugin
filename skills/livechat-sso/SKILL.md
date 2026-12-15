@@ -12,7 +12,7 @@ The `hibira-live-chat` MCP server (`https://api.hibira.io/live-chat/mcp`) signs 
 ## Steps
 
 1. **Read the setup.** Call `get_sso_setup`. It returns the workspace ID (the token's `iss`), the login URL, the claims, the seats and `next`.
-2. **The secret is the user's job.** If single sign-on is off, ask the user to open `portal_sso_url`, press **Create a secret** and put it in the server's environment as `HIBIRA_LIVECHAT_SSO_SECRET` (a git-ignored `.env`, or the host's secret store). Never ask them to paste the secret into the chat, never print it, never write it into source code or commit it. If they rotate it later, the old one keeps working for a short grace period.
+2. **The secret is the user's job.** If single sign-on is off, ask the user to open `portal_sso_url`, press **Create a secret** and put it in the server's environment as `HIBIRA_LIVECHAT_SSO_SECRET` (a git-ignored env file, or the host's secret store). Never ask them to paste the secret into the chat, never print it, never write it into source code or commit it. If they rotate it later, the old one keeps working for a short grace period.
 3. **Write the route.** Call `get_sso_snippet` with the project's stack (`node`, `laravel`, `php`, `python`, `django`, `rails`, `go`, `java`, `dotnet`). Add a staff-only route to the admin panel (behind its existing login and permission checks), plus a link or button such as "Live Chat" that points at it. The route signs a token **when it is clicked** and redirects; never sign tokens ahead of time or into cached pages.
    - `sub`: the user's stable ID in the project (not the email).
    - `email`, `name`: from the project's user.
