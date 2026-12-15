@@ -29,10 +29,10 @@ Always set up Hibira Realtime first (`realtime-integration` skill, or `setup_pro
 
 | Framework | Package | Steps |
 |---|---|---|
-| Laravel 10+ | `hibira-io/laravel` 0.9+ | `php artisan hibira:chat:install --driver=local`, `php artisan migrate`, schedule `hibira:chat:outbox` every minute |
+| Laravel 10+ | `hibira-io/laravel` 0.9+ | run the package's chat setup Artisan command with the local driver (see its README), migrate, schedule `hibira:chat:outbox` every minute |
 | Livewire | `hibira-io/livewire` 0.3+ | Laravel steps, then `<livewire:hibira-chat :conversation="$id" />` (it switches to local by itself) |
 | Filament 3–5 | `hibira-io/filament` 0.11+ | Laravel steps, then `HibiraPlugin::make()->chat()` |
-| Django 4.2+ | `django-hibira` 0.6+ | add `"django_hibira.chat"` to `INSTALLED_APPS`, `path("api/chat/", include("django_hibira.chat.urls"))`, `python manage.py hibira_chat_install`, run `python manage.py hibira_chat_outbox` |
+| Django 4.2+ | `django-hibira` 0.6+ | add the `django_hibira.chat` app and its URLs under `api/chat/`, run the package's chat setup management command (see its README), run `hibira_chat_outbox` |
 | Rails 7–8 | `hibira-rails` 0.6+ | `bin/rails generate hibira:chat`, `bin/rails db:migrate`, run `bin/rails hibira:chat:outbox` |
 | Express / Fastify | `@hibira-io/node` 0.2+ (`/chat-backend`) + `kysely` | `createChatBackend({ db, resolveUser })`, mount `chat.express()` at `/api/chat`, add `chat.expressChannelAuth()` to the channel-auth route |
 | NestJS | `@hibira-io/nestjs` + `@hibira-io/node` | `HibiraChatModule.forRootAsync({ guards, useFactory: (db) => ({ db }) })` |
@@ -51,7 +51,7 @@ Check the package README or registry for the current version before naming one.
 
 ## Check it works
 
-- **Conformance suite** (any backend): install `@hibira-io/chat-ui` as a dev dependency, then run its `hibira-chat-conformance` bin (see the package's `spec/` README) with `CHAT_BASE_URL`, `CHAT_TOKEN_A`, `CHAT_TOKEN_B`, `CHAT_TOKEN_C` (three users; a value starting with `Header:` is sent as a raw header) and `CHAT_AUTH_URL` for channel auth. All tests should pass. It checks 404 for outsiders, idempotent retries, gap-free `seq` under concurrent sends, edits and deletes through sync, revoked access and tenant isolation.
+- **Conformance suite** (any backend): add `@hibira-io/chat-ui` as a dev dependency and run its `hibira-chat-conformance` suite against the backend with three test users, as its `spec/` README describes. All tests should pass. It checks 404 for outsiders, idempotent retries, gap-free `seq` under concurrent sends, edits and deletes through sync, revoked access and tenant isolation.
 - **Hints carry no content:** with the MCP server, `watch_debug_events` on the app while sending a message. The `private-chat.*` events should show only `seq`, `rev` and user IDs, never text or names.
 - Two signed-in browsers in one conversation: a message appears in the other within a second, and an outsider gets 404 and is refused by channel auth.
 
