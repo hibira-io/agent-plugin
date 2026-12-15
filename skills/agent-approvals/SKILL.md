@@ -17,9 +17,7 @@ Three ways in, sharing one protocol (Hibira approvals protocol v1), so an inbox 
 
 ## 3. In the product: `@hibira-io/approvals`
 
-```sh
-npm install @hibira-io/approvals pusher pusher-js
-```
+Add the `@hibira-io/approvals`, `pusher` and `pusher-js` packages to the project.
 
 A live inbox for reviewers (React and Vue components, 7 languages, light and dark) plus server helpers for the Vercel AI SDK (`needsApproval`), Mastra (`requireApproval`, `suspend()`) and LangGraph (`interrupt()`). The agent run stops on a tool call, `approvals.request({ calls })` opens a request, reviewers get an `approval` event on `private-hibira-approvals.{scope}.inbox`, decide (approve, edit the input, or reject with a reason), and the run resumes. The event carries no tool input, so nothing sensitive crosses the socket. The inbox calls your backend routes, never client events. Laravel/Filament projects use `hibira-io/filament-approvals`; Python uses the package's `python/` folder (LangGraph + FastAPI).
 

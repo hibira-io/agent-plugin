@@ -13,7 +13,7 @@ Base URL `https://api.hibira.io/live-chat/v1`, JSON in and out, `Authorization: 
 - **A hibira.io API token** (`hkb_pat_...`) for scripts, CI and Terraform: send `Hibira-Workspace: ws_...` with it. It acts as the person, with their role in that workspace. `GET /v1/workspaces` lists their workspaces. Only a personal token may create workspace keys (`POST /v1/api-keys`).
 - **Inside this chat**, with the `hibira` MCP server connected: `list_livechat_workspaces`, then `livechat_get` / `livechat_request` call the same API as the signed-in person. No key to handle.
 
-Keys and tokens are secrets: put them in a git-ignored `.env` or the host's secret settings (`HIBIRA_LIVECHAT_KEY`), never in code, commits, the browser or this chat.
+Keys and tokens are secrets: put them in a git-ignored env file or the host's secret store (as `HIBIRA_LIVECHAT_KEY`), never in code, commits, the browser or this chat.
 
 ## Endpoints
 
@@ -45,7 +45,7 @@ import crypto from "node:crypto";
 export function verify(rawBody, header, secret) {
   const { t, v1 } = Object.fromEntries(String(header).split(",").map((p) => p.split("=")));
   if (!t || !v1 || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
-  const want = crypto.createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
+  const want = crypto.createHmac("sha256", secret).update(t + "." + rawBody).digest("hex");
   return want.length === v1.length && crypto.timingSafeEqual(Buffer.from(want), Buffer.from(v1));
 }
 ```

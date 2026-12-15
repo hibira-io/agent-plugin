@@ -30,4 +30,4 @@ The `gaya` MCP server (`https://gaya.hibira.io/mcp`) signs in with OAuth as the 
 
 ## If the tools are missing
 
-The server is not connected. Ask the user to run `/mcp` and sign in to `gaya`, or add it by hand: `claude mcp add --transport http gaya https://gaya.hibira.io/mcp`. In Claude or ChatGPT on the web, they add `https://gaya.hibira.io/mcp` as a custom connector. If a call says no AI replies are left, tell the user; they can top up at `https://gaya.hibira.io`.
+The server is not connected. Ask the user to sign in to the `gaya` server from their app's MCP or connector list, or add `https://gaya.hibira.io/mcp` as a custom connector. If a call says no AI replies are left, tell the user; they can top up at `https://gaya.hibira.io`.
