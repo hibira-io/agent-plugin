@@ -18,9 +18,11 @@ Before the first job, look around the repository (don't ask what you can find):
 
 Then write a **Look and world** line once, for example `cozy farming game, warm autumn colours, soft dark outlines`, and reuse it word for word in every job for this game. That single line is what keeps items, tiles, characters and effects consistent. Save it in the project (a line in the README's art section or `assets/ART_DIRECTION.md`) so the next session reuses it too.
 
+Then keep the game in a **game project**, which locks the look and palette for everything made in it: `list_game_projects` first, and `create_game_project` if this game has none (its name, look, style words, and a palette or style picture when the game has one; it is free). Pass its `project_id` to every `generate` for this game, and save the id next to the Look and world line. `update_game_project` changes it for new assets; finished ones stay as they are.
+
 ## 2. Choose the pipeline
 
-Check `list_pipelines` (`family: "sprite"`, `"game"`, `"env"`) for the exact parameters; this is the map:
+Check `list_pipelines` (`family: "sprite"`, `"game"`, `"env"`) for what is available and `get_pipeline` for the exact parameters; this is the map:
 
 | The game needs | Pipeline | You get |
 |---|---|---|
@@ -35,6 +37,7 @@ Check `list_pipelines` (`family: "sprite"`, `"game"`, `"env"`) for the exact par
 | Ground that joins on every edge | `game.tileset` | `wang16.png`, `blob47.png`, Tiled `.tsx`, Godot `tileset.tres`, `tileset.json` |
 | A whole level, props placed | `game.map` | `map.png`, `map.tmj` (Tiled), `map.tscn` (Godot 4), one PNG per prop, its tileset |
 | A chest that opens, a torch that burns | `game.animated` | `sheet.png` + `sheet.json` (tags `open`/`close` or `loop`), frames, `preview.gif` |
+| A finished sheet as a ready-to-import engine pack | `export.pro` | A Phaser, Godot or Unity pack from the sheet's `ref` (pass its `.json` output as `atlas`) |
 | Floor, wall and ground materials for 3D | `env.texture` | Seamless tiling textures |
 | Side-scroller backgrounds | `env.parallax` | Separate depth layers |
 | A sky or environment all around | `env.panorama` | A 360° panorama |
@@ -53,7 +56,7 @@ Every attempt is charged by the time it takes, and a level map includes its tile
 
 ## 4. Put it in the game
 
-Download the outputs into the project right away (links last one hour) and wire them up, don't just leave files:
+Download the outputs into the project right away (links last one hour) and wire them up, don't just leave files. For a sprite or effect sheet, `export.pro` with the engine as its format saves the manual import; otherwise:
 
 - **Tiled**: open `map.tmj`, or add `wang16.tsx` / `blob47.tsx` to an existing map; the terrains are set up for the Terrain Brush.
 - **Godot 4**: copy the folder under `res://`, open `map.tscn`, or load `tileset.tres` into a `TileMapLayer` (terrain set 0 matches corners, set 1 corners and sides). Build `SpriteFrames` from the sheet JSON for characters and effects.
