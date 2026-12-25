@@ -222,9 +222,14 @@ jobs:
             const out = join('dist', p.zip);
             mkdirSync(join(out, '.codex-plugin'), { recursive: true });
             writeFileSync(join(out, '.codex-plugin/plugin.json'), JSON.stringify(manifest, null, 2) + '\n');
-            // hibira.io signs in with OAuth; the authorization server supports CIMD and
-            // falls back to dynamic client registration, so no client ID is needed.
-            const auth = { type: 'oauth', client: { mode: 'cimd' } };
+            // hibira.io signs in with OAuth; the authorization server supports CIMD, so
+            // no client ID is needed. The upload is refused without both addresses.
+            const auth = {
+              type: 'oauth',
+              authorizationUrl: 'https://hibira.io/oauth/authorize',
+              tokenUrl: 'https://hibira.io/oauth/token',
+              client: { mode: 'cimd' },
+            };
             const server = { type: 'http', url: p.url, extensions: { 'com.openai': { auth } } };
             writeFileSync(join(out, '.mcp.json'), JSON.stringify({ mcpServers: { [p.server]: server } }, null, 2) + '\n');
             cpSync(join(p.root, 'assets'), join(out, 'assets'), { recursive: true });
