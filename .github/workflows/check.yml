@@ -10,6 +10,9 @@ on:
       demo_url:
         description: Demo recording URL for the ChatGPT submission (optional)
         required: false
+      approvals_demo_url:
+        description: Demo recording URL for the Approvals ChatGPT submission (optional)
+        required: false
 permissions:
   contents: read
 jobs:
@@ -145,76 +148,103 @@ jobs:
           }
           console.log(`ok: version ${version}, MCP ${MCP_URL}, ${LIVE_CHAT_URL} and ${GAYA_URL}`);
           JS
-      - name: Build the ChatGPT plugin directory ZIP
+      - name: Build the ChatGPT plugin directory ZIPs
         env:
           DEMO_URL: ${{ inputs.demo_url }}
+          APPROVALS_DEMO_URL: ${{ inputs.approvals_demo_url }}
         run: |
           node --input-type=module <<'JS'
-          // Builds dist/hibira-chatgpt.zip for the ChatGPT plugin directory
+          // Builds the ZIPs for the ChatGPT plugin directory
           // (platform.openai.com/plugins). The directory takes one MCP server per
-          // plugin, so the ZIP carries only `hibira` and the skills that use it.
+          // plugin, so each ZIP carries one server and the skills that use it.
           import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
           import { execFileSync } from 'node:child_process';
           import { join } from 'node:path';
 
-          const SERVER = 'hibira';
-          // Skills for other products (Live Chat widget, Gaya), their MCP servers and
-          // the coding-agent approval hooks stay out.
-          const SKIP_SKILLS = new Set(['livechat-sso', 'livechat-widget', 'livechat-knowledge', 'gaya-ask-group', 'gaya-review', 'approval-before-risky-actions']);
-          const OUT = 'dist/hibira-chatgpt';
-
           const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
-          const manifest = read('.codex-plugin/plugin.json');
-          const openai = read('openai/submission.json');
-          const demo = (process.env.DEMO_URL || undefined) ?? openai.review.demo_recording_url;
-          if (demo) openai.review.demo_recording_url = demo;
-          else delete openai.review.demo_recording_url;
-
-          manifest.extensions = { ...(manifest.extensions ?? {}), 'com.openai': openai };
-
-          const errors = [];
-          const i = manifest.interface;
-          if (i.displayName.length > 30) errors.push('displayName is over 30 characters');
-          if (i.shortDescription.length > 30) errors.push('shortDescription is over 30 characters');
-          if (i.longDescription.length > 4000) errors.push('longDescription is over 4000 characters');
-          for (const k of ['composerIcon', 'composerIconDark', 'logo', 'logoDark']) {
-            if (!i[k] || !existsSync(i[k])) errors.push(`interface.${k} file is missing`);
-          }
-          if (!existsSync(openai.onboardingSkill)) errors.push(`${openai.onboardingSkill} is missing`);
-          const cases = openai.review.test_cases;
-          if (cases.positive.length !== 5) errors.push('need exactly 5 positive test cases');
-          if (cases.negative.length !== 3) errors.push('need exactly 3 negative test cases');
-          for (const [loc, t] of Object.entries(openai.publication.translations ?? {})) {
-            if (t.subtitle.length > 30) errors.push(`${loc} subtitle is over 30 characters`);
-          }
-          const mcp = read('.mcp.json').mcpServers[SERVER];
-          if (!mcp) errors.push(`.mcp.json has no ${SERVER} server`);
-          if (errors.length) {
-            console.error(errors.join('\n'));
-            process.exit(1);
-          }
+          const PLUGINS = [
+            {
+              zip: 'hibira-chatgpt',
+              root: '.',
+              manifest: '.codex-plugin/plugin.json',
+              submission: 'openai/submission.json',
+              server: 'hibira',
+              url: read('.mcp.json').mcpServers.hibira?.url,
+              demo: process.env.DEMO_URL,
+              // Skills for other products (Live Chat widget, Gaya), their MCP servers
+              // and the coding-agent approval hooks stay out.
+              skip: new Set(['livechat-sso', 'livechat-widget', 'livechat-knowledge', 'gaya-ask-group', 'gaya-review', 'approval-before-risky-actions']),
+            },
+            {
+              zip: 'hibira-approvals-chatgpt',
+              root: 'openai/approvals',
+              manifest: 'openai/approvals/plugin.json',
+              submission: 'openai/approvals/submission.json',
+              server: 'hibira-approvals',
+              url: 'https://api.hibira.io/approvals/mcp',
+              demo: process.env.APPROVALS_DEMO_URL,
+              skip: new Set(),
+            },
+          ];
 
           rmSync('dist', { recursive: true, force: true });
-          mkdirSync(join(OUT, '.codex-plugin'), { recursive: true });
-          writeFileSync(join(OUT, '.codex-plugin/plugin.json'), JSON.stringify(manifest, null, 2) + '\n');
-          // hibira.io/mcp signs in with OAuth; the authorization server supports CIMD
-          // and falls back to dynamic client registration, so no client ID is needed.
-          const auth = { type: 'oauth', client: { mode: 'cimd' } };
-          const server = { ...mcp, extensions: { 'com.openai': { auth } } };
-          writeFileSync(join(OUT, '.mcp.json'), JSON.stringify({ mcpServers: { [SERVER]: server } }, null, 2) + '\n');
-          cpSync('assets', join(OUT, 'assets'), { recursive: true });
-          for (const s of readdirSync('skills')) {
-            if (!SKIP_SKILLS.has(s)) cpSync(join('skills', s), join(OUT, 'skills', s), { recursive: true });
-          }
-          cpSync('LICENSE', join(OUT, 'LICENSE'));
+          for (const p of PLUGINS) {
+            const manifest = read(p.manifest);
+            const openai = read(p.submission);
+            const demo = p.demo || openai.review.demo_recording_url;
+            if (demo) openai.review.demo_recording_url = demo;
+            else delete openai.review.demo_recording_url;
+            manifest.extensions = { ...(manifest.extensions ?? {}), 'com.openai': openai };
 
-          execFileSync('zip', ['-qrX', '../hibira-chatgpt.zip', '.'], { cwd: OUT });
-          console.log(`dist/hibira-chatgpt.zip: version ${manifest.version}, server ${mcp.url}${demo ? '' : ' (no demo URL yet)'}`);
+            const errors = [];
+            const i = manifest.interface;
+            if (i.displayName.length > 30) errors.push('displayName is over 30 characters');
+            if (i.shortDescription.length > 30) errors.push('shortDescription is over 30 characters');
+            if (i.longDescription.length > 4000) errors.push('longDescription is over 4000 characters');
+            if (i.defaultPrompt.length > 3 || i.defaultPrompt.some((q) => q.length > 128)) errors.push('defaultPrompt takes up to 3 prompts of 128 characters');
+            for (const k of ['composerIcon', 'logo']) if (!i[k]) errors.push(`interface.${k} is missing`);
+            for (const k of ['composerIcon', 'composerIconDark', 'logo', 'logoDark']) {
+              if (i[k] && !existsSync(join(p.root, i[k]))) errors.push(`interface.${k} file is missing`);
+            }
+            if (!existsSync(join(p.root, openai.onboardingSkill))) errors.push(`${openai.onboardingSkill} is missing`);
+            const cases = openai.review.test_cases;
+            if (cases.positive.length !== 5) errors.push('need exactly 5 positive test cases');
+            if (cases.negative.length !== 3) errors.push('need exactly 3 negative test cases');
+            for (const [loc, t] of Object.entries(openai.publication.translations ?? {})) {
+              if (t.subtitle.length > 30) errors.push(`${loc} subtitle is over 30 characters`);
+            }
+            if (!p.url) errors.push(`.mcp.json has no ${p.server} server`);
+            if (errors.length) {
+              console.error(errors.map((e) => `${p.zip}: ${e}`).join('\n'));
+              process.exit(1);
+            }
+
+            const out = join('dist', p.zip);
+            mkdirSync(join(out, '.codex-plugin'), { recursive: true });
+            writeFileSync(join(out, '.codex-plugin/plugin.json'), JSON.stringify(manifest, null, 2) + '\n');
+            // hibira.io signs in with OAuth; the authorization server supports CIMD and
+            // falls back to dynamic client registration, so no client ID is needed.
+            const auth = { type: 'oauth', client: { mode: 'cimd' } };
+            const server = { type: 'http', url: p.url, extensions: { 'com.openai': { auth } } };
+            writeFileSync(join(out, '.mcp.json'), JSON.stringify({ mcpServers: { [p.server]: server } }, null, 2) + '\n');
+            cpSync(join(p.root, 'assets'), join(out, 'assets'), { recursive: true });
+            for (const s of readdirSync(join(p.root, 'skills'))) {
+              if (!p.skip.has(s)) cpSync(join(p.root, 'skills', s), join(out, 'skills', s), { recursive: true });
+            }
+            cpSync('LICENSE', join(out, 'LICENSE'));
+
+            execFileSync('zip', ['-qrX', `../${p.zip}.zip`, '.'], { cwd: out });
+            console.log(`dist/${p.zip}.zip: version ${manifest.version}, server ${p.url}${demo ? '' : ' (no demo URL yet)'}`);
+          }
           JS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: hibira-chatgpt
           path: dist/hibira-chatgpt.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hibira-approvals-chatgpt
+          path: dist/hibira-approvals-chatgpt.zip
       - run: npx -y @anthropic-ai/claude-code plugin validate .
       - run: npx -y @anthropic-ai/claude-code plugin validate plugins/merchant-ops
       - run: npx -y @anthropic-ai/claude-code plugin validate plugins/approval-hooks

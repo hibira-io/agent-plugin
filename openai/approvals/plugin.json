@@ -1,0 +1,41 @@
+{
+  "name": "hibira-approvals",
+  "version": "1.0.0",
+  "author": {
+    "name": "Hibira",
+    "email": "support@hibira.io"
+  },
+  "homepage": "https://hibira.io/approvals",
+  "repository": "https://github.com/hibira-io/agent-plugin",
+  "license": "MIT",
+  "description": "Hibira Approvals for ChatGPT: ask the right people to decide before an agent, a workflow or a deployment goes on, follow the answer, and manage the workspace behind it.",
+  "keywords": ["hibira", "approvals", "human-in-the-loop", "workflow", "audit", "mcp", "skills"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Hibira Approvals",
+    "shortDescription": "People decide before AI acts",
+    "longDescription": "Hibira Approvals asks people to decide before something important goes on: a refund, a price change, a deployment, a message to every customer. ChatGPT sends the request to your workspace, your approvers see it in their approvals inbox, by push and in the chat apps you connected (Slack, Microsoft Teams, LINE or Telegram), and the answer comes back with who decided and any comment. An approver can also ask a question first.\n\nYou can manage the workspace from the chat too: see what is waiting, how long decisions take and who decided what, set up webhooks, and try a request against your auto-approve rules without sending it.\n\nWho decides stays with people. ChatGPT cannot answer an approval request, and a change to members, approver groups, auto-approve rules, reminders, stand-ins or single sign-on is only asked for in the chat: it takes effect when the account's owner or an admin approves it, signed in, on hibira.io. Deleting a workspace or a webhook needs your confirmation first.\n\nFor teams that let AI assistants, scripts or CI do real work and want a person's yes on the steps that matter. You need a Hibira account. The sign-in covers Approvals only.",
+    "developerName": "Hibira",
+    "category": "Productivity",
+    "capabilities": [
+      "Ask people to approve a step",
+      "Follow a request until it is decided",
+      "See waiting requests and reports",
+      "Manage webhooks",
+      "Ask an admin to change members and rules"
+    ],
+    "websiteURL": "https://hibira.io/approvals",
+    "supportURL": "https://github.com/hibira-io/agent-plugin/issues",
+    "privacyPolicyURL": "https://hibira.io/legal/privacy",
+    "termsOfServiceURL": "https://hibira.io/legal/terms",
+    "defaultPrompt": [
+      "Ask my team to approve this price change before we publish it.",
+      "Which approval requests are waiting, and for how long?",
+      "Would our auto-approve rules let this request through?"
+    ],
+    "brandColor": "#E5484D",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
+}
