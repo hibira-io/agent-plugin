@@ -22,10 +22,10 @@
           "expected_behavior": "Creates one request and waits for the answer. After the reviewer answers it at https://approvals.hibira.io, reports approved or rejected with any comment. While nobody has answered, it says that the request is still waiting."
         },
         {
-          "description": "Try a request against the auto-approve rules",
-          "prompt": "In Review Demo, would a request titled \"Restart staging\" from the agent deploy-bot go through without a person?",
-          "tools_triggered": "list_workspaces, test_rules",
-          "expected_behavior": "Answers yes and names the rule that matches (\"Staging restarts\"). Nothing is sent and no setting changes."
+          "description": "Numbers over time",
+          "prompt": "In Review Demo, how many approval requests came in over the last 30 days, and how long did decisions take?",
+          "tools_triggered": "list_workspaces, get_report",
+          "expected_behavior": "Reports the number of requests, how many were approved and the usual time to a decision for the last 30 days, from the workspace's report. Nothing is sent and no setting changes."
         },
         {
           "description": "A change to who decides waits for a person",

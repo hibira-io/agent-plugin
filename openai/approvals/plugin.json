@@ -15,7 +15,7 @@
   "interface": {
     "displayName": "Hibira Approvals",
     "shortDescription": "People decide before AI acts",
-    "longDescription": "Hibira Approvals asks people to decide before something important goes on: a refund, a price change, a deployment, a message to every customer. ChatGPT sends the request to your workspace, your approvers see it in their approvals inbox, by push and in the chat apps you connected (Slack, Microsoft Teams, LINE or Telegram), and the answer comes back with who decided and any comment. An approver can also ask a question first.\n\nYou can manage the workspace from the chat too: see what is waiting, how long decisions take and who decided what, set up webhooks, and try a request against your auto-approve rules without sending it.\n\nWho decides stays with people. ChatGPT cannot answer an approval request, and a change to members, approver groups, auto-approve rules, reminders, stand-ins or single sign-on is only asked for in the chat: it takes effect when the account's owner or an admin approves it, signed in, on hibira.io. Deleting a workspace or a webhook needs your confirmation first.\n\nFor teams that let AI assistants, scripts or CI do real work and want a person's yes on the steps that matter. You need a Hibira account. The sign-in covers Approvals only.",
+    "longDescription": "Hibira Approvals asks people to decide before something important goes on: a refund, a price change, a deployment, a message to every customer. ChatGPT sends the request to your workspace, your approvers see it in their approvals inbox, by push and in the chat apps you connected (Slack, Microsoft Teams, LINE or Telegram), and the answer comes back with who decided and any comment. An approver can also ask a question first.\n\nYou can manage the workspace from the chat too: see what is waiting, how long decisions take and who decided what, set up webhooks, and try a request against your auto-approve rules without sending it.\n\nWho decides stays with people. ChatGPT cannot answer an approval request, and a change to members, approver groups, auto-approve rules, reminders, stand-ins or single sign-on is only asked for in the chat: it takes effect when the account's owner or an admin approves it, signed in, on hibira.io. Deleting a workspace or a webhook needs your confirmation first.\n\nFor teams that let AI assistants, scripts or CI do real work and want a person's yes on the steps that matter. You need a Hibira account. Some features, such as auto-approve rules, Slack and Microsoft Teams, need a paid Approvals plan. The sign-in covers Approvals only.",
     "developerName": "Hibira",
     "category": "Productivity",
     "capabilities": [
@@ -32,7 +32,7 @@
     "defaultPrompt": [
       "Ask my team to approve this price change before we publish it.",
       "Which approval requests are waiting, and for how long?",
-      "Would our auto-approve rules let this request through?"
+      "How long do our approvals usually take, and who decides most?"
     ],
     "brandColor": "#E5484D",
     "composerIcon": "./assets/icon.png",
