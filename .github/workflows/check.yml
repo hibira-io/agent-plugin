@@ -10,9 +10,6 @@ on:
       demo_url:
         description: Demo recording URL for the ChatGPT submission (optional)
         required: false
-      approvals_demo_url:
-        description: Demo recording URL for the Approvals ChatGPT submission (optional)
-        required: false
 permissions:
   contents: read
 jobs:
@@ -148,10 +145,9 @@ jobs:
           }
           console.log(`ok: version ${version}, MCP ${MCP_URL}, ${LIVE_CHAT_URL} and ${GAYA_URL}`);
           JS
-      - name: Build the ChatGPT plugin directory ZIPs
+      - name: Build the ChatGPT plugin directory ZIP
         env:
           DEMO_URL: ${{ inputs.demo_url }}
-          APPROVALS_DEMO_URL: ${{ inputs.approvals_demo_url }}
         run: |
           node --input-type=module <<'JS'
           // Builds the ZIPs for the ChatGPT plugin directory
@@ -174,16 +170,6 @@ jobs:
               // Skills for other products (Live Chat widget, Gaya), their MCP servers
               // and the coding-agent approval hooks stay out.
               skip: new Set(['livechat-sso', 'livechat-widget', 'livechat-knowledge', 'gaya-ask-group', 'gaya-review', 'approval-before-risky-actions']),
-            },
-            {
-              zip: 'hibira-approvals-chatgpt',
-              root: 'openai/approvals',
-              manifest: 'openai/approvals/plugin.json',
-              submission: 'openai/approvals/submission.json',
-              server: 'hibira-approvals',
-              url: 'https://api.hibira.io/approvals/mcp',
-              demo: process.env.APPROVALS_DEMO_URL,
-              skip: new Set(),
             },
           ];
 
@@ -246,10 +232,6 @@ jobs:
         with:
           name: hibira-chatgpt
           path: dist/hibira-chatgpt.zip
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: hibira-approvals-chatgpt
-          path: dist/hibira-approvals-chatgpt.zip
       - run: npx -y @anthropic-ai/claude-code plugin validate .
       - run: npx -y @anthropic-ai/claude-code plugin validate plugins/merchant-ops
       - run: npx -y @anthropic-ai/claude-code plugin validate plugins/approval-hooks
