@@ -26,7 +26,7 @@ Ask what they build with (for example Laravel, Next.js, plain JavaScript, Flutte
 
 ## 4. Send a first event
 
-Call `send_test_event` on a channel the user's page subscribes to (the guide's example uses one), or on `test-channel` if nothing is wired yet, and say where to see it arrive: their page, or the app's debug console at https://hibira.io/console. If the user has a client connected, `watch_debug_events` for a few seconds to confirm delivery.
+Call `publish_event` with `test: true` on a channel the user's page subscribes to (the guide's example uses one), or on `test-channel` if nothing is wired yet, and say where to see it arrive: their page, or the app's debug console at https://hibira.io/console. If the user has a client connected, `watch_debug_events` for a few seconds to confirm delivery.
 
 ## What to suggest next
 

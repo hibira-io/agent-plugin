@@ -1,6 +1,6 @@
 # Hibira for Claude Code
 
-The Hibira plugin for Claude Code: the [Hibira MCP server](https://hibira.io/mcp-server) and skills that teach Claude to wire Hibira realtime channels, push notifications, AI streaming, human approvals, in-app chat (Chat API), virtual waiting rooms and the Live Chat widget into your app, and to run the Live Chat help desk.
+The Hibira plugin for Claude Code: the [Hibira MCP server](https://hibira.io/mcp-server) and skills that teach Claude to wire Hibira realtime channels, push notifications, AI streaming, human approvals, in-app chat (Chat API), virtual waiting rooms and the Live Chat widget into your app, to connect Live Chat single sign-on to your admin panel, and to run the Live Chat help desk.
 
 ## Getting started
 
