@@ -5,9 +5,6 @@
     },
     "hibira-live-chat": {
       "serverUrl": "https://api.hibira.io/live-chat/mcp"
-    },
-    "gaya": {
-      "serverUrl": "https://gaya.hibira.io/mcp"
     }
   }
 }
