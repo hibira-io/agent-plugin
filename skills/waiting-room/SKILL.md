@@ -16,7 +16,7 @@ Two jobs: **run the room** (create, open, pause, close, admit) and **protect the
 | Tool | Use it for |
 |---|---|
 | `list_waiting_rooms` | The app's rooms with live counters (waiting, admitted, rate, state) |
-| `get_waiting_room` | One room, for example to watch the queue during a drop |
+| `list_waiting_rooms` with `room` | One room, for example to watch the queue during a drop |
 | `set_waiting_room` | Create a room or change it: `admit_per_minute`, `state` (`open`, `paused`, `closed` = sold out), `starts_at`, `title`, `notice`, `return_urls`, `pass_ttl_seconds` |
 | `admit_waiting_room` | Let the next N people in right now (also while paused) |
 

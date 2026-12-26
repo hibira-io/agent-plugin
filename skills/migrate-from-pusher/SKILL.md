@@ -21,4 +21,4 @@ Hibira speaks the Pusher Channels protocol and the Pusher Beams v1 API, so a mig
 
 ## Verify
 
-Publish a test event to a channel a page subscribes to and watch it arrive (MCP `send_test_event` + `watch_debug_events`, or the portal Debug console). Check one private or presence channel so the auth route is exercised.
+Publish a test event to a channel a page subscribes to and watch it arrive (MCP `publish_event` with `test: true` + `watch_debug_events`, or the portal Debug console). Check one private or presence channel so the auth route is exercised.

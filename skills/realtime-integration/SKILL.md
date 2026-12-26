@@ -73,4 +73,4 @@ await hibira.trigger('orders', 'order-shipped', { id: 1024 });
 
 ## Verify
 
-Publish a test event (MCP `send_test_event`, or the Debug console on the app page) on a channel the code subscribes to and watch it arrive. Tell the user which files changed and where to fill in the secret.
+Publish a test event (MCP `publish_event` with `test: true`, or the Debug console on the app page) on a channel the code subscribes to and watch it arrive. Tell the user which files changed and where to fill in the secret.
