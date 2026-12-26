@@ -27,8 +27,15 @@ jobs:
           set -euo pipefail
           OUT=dist/claude-directory
           rm -rf "$OUT" && mkdir -p "$OUT/.claude-plugin" "$OUT/skills"
-          cp .claude-plugin/plugin.json .claude-plugin/icon.png "$OUT/.claude-plugin/"
-          cp .mcp.json "$OUT/.mcp.json"
+          cp .claude-plugin/icon.png "$OUT/.claude-plugin/"
+          # The directory build bundles ONE server, hibira.io/mcp. The Live Chat
+          # and Gaya servers stay in the root .mcp.json for the other channels.
+          jq '.description = "Hibira realtime for Claude Code: the Hibira MCP server plus skills for wiring channels, push notifications, AI streaming, human approvals, waiting rooms and the Chat API into your app, and adding the Live Chat widget and knowledge base."' \
+            .claude-plugin/plugin.json > "$OUT/.claude-plugin/plugin.json"
+          cp .github/claude-directory/mcp.json "$OUT/.mcp.json"
+          if [ "$(jq '.mcpServers | length' "$OUT/.mcp.json")" != 1 ] || [ "$(jq -r '.mcpServers.hibira.url' "$OUT/.mcp.json")" != https://hibira.io/mcp ]; then
+            echo 'the directory build must bundle only https://hibira.io/mcp'; exit 1
+          fi
           cp .github/claude-directory/README.md "$OUT/README.md"
           cp LICENSE "$OUT/LICENSE.md"
           # approval-before-risky-actions installs the hooks plugin with a
@@ -36,6 +43,8 @@ jobs:
           for s in skills/*/; do
             name=$(basename "$s")
             [ "$name" = approval-before-risky-actions ] && continue
+            # These skills need the Gaya or Live Chat servers, which the directory build leaves out.
+            case "$name" in gaya-ask-group|gaya-review|livechat-sso) continue ;; esac
             cp -R "$s" "$OUT/skills/$name"
           done
           # Only Markdown, JSON and PNG go to the directory.
@@ -50,6 +59,10 @@ jobs:
           # commands, shell variables, settings or credentials file names, or agent CLI commands.
           if grep -rniE '\binstall|\bnpm\b|\bpnpm\b|\byarn\b|\bpip\b|composer |\bcurl\b|\bwget\b|\$[A-Z_]{3,}|\$\{|\.mcp\.json|settings\.json|\.env\b|credentials|CLAUDE\.md|AGENTS\.md|SessionStart|&#[0-9]|claude mcp|```(sh|bash)' "$OUT" --include='*.md'; then
             echo 'text the directory refuses (see the lines above); reword it as plain steps'; exit 1
+          fi
+          # No skill may refer to a server the directory build leaves out.
+          if grep -rnE 'gaya\.hibira\.io|api\.hibira\.io/live-chat/mcp|`(gaya|hibira-live-chat)`' "$OUT"; then
+            echo 'the directory build refers to a server it does not bundle'; exit 1
           fi
           find "$OUT" -type f | sort
       - run: npx -y @anthropic-ai/claude-code plugin validate dist/claude-directory
