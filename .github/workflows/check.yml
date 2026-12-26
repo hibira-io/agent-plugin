@@ -28,7 +28,6 @@ jobs:
 
           const MCP_URL = 'https://hibira.io/mcp';
           const LIVE_CHAT_URL = 'https://api.hibira.io/live-chat/mcp';
-          const GAYA_URL = 'https://gaya.hibira.io/mcp';
           const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
           const errors = [];
 
@@ -65,14 +64,9 @@ jobs:
             if (u !== LIVE_CHAT_URL) errors.push(`${file}: Live Chat MCP URL ${u}, expected ${LIVE_CHAT_URL}`);
           }
 
-          const gaya = {
-            '.mcp.json': read('.mcp.json').mcpServers.gaya?.url,
-            'mcp.json': read('mcp.json').mcpServers.gaya?.url,
-            'gemini-extension.json': read('gemini-extension.json').mcpServers.gaya?.url,
-            'mcp_config.json': read('mcp_config.json').mcpServers.gaya?.serverUrl,
-          };
-          for (const [file, u] of Object.entries(gaya)) {
-            if (u !== GAYA_URL) errors.push(`${file}: Gaya MCP URL ${u}, expected ${GAYA_URL}`);
+          // Gaya is its own product, not part of this plugin.
+          for (const f of ['.mcp.json', 'mcp.json', 'gemini-extension.json', 'mcp_config.json']) {
+            if (read(f).mcpServers.gaya) errors.push(`${f}: Gaya is its own product and is not part of this plugin`);
           }
 
           // The merchant ops plugin (plugins/merchant-ops) versions on its own.
@@ -143,7 +137,7 @@ jobs:
             console.error(errors.join('\n'));
             process.exit(1);
           }
-          console.log(`ok: version ${version}, MCP ${MCP_URL}, ${LIVE_CHAT_URL} and ${GAYA_URL}`);
+          console.log(`ok: version ${version}, MCP ${MCP_URL} and ${LIVE_CHAT_URL}`);
           JS
       - name: Build the ChatGPT plugin directory ZIP
         env:
@@ -167,9 +161,9 @@ jobs:
               server: 'hibira',
               url: read('.mcp.json').mcpServers.hibira?.url,
               demo: process.env.DEMO_URL,
-              // Skills for other products (Live Chat widget, Gaya), their MCP servers
+              // Skills for other products (Live Chat widget), their MCP servers
               // and the coding-agent approval hooks stay out.
-              skip: new Set(['livechat-sso', 'livechat-widget', 'livechat-knowledge', 'gaya-ask-group', 'gaya-review', 'approval-before-risky-actions']),
+              skip: new Set(['livechat-sso', 'livechat-widget', 'livechat-knowledge', 'approval-before-risky-actions']),
             },
           ];
 
