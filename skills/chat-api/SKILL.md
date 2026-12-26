@@ -45,7 +45,7 @@ Other events: `chat.conversation`, `chat.message_updated` (edit, delete, reactio
 | `create_conversation` | write | Create a test conversation with members |
 | `send_message` | write | Send as a member; members get `chat.message` live |
 | `list_conversations` | read | A user's conversations with `unread` |
-| `list_messages` | read | Newest messages, or those after a seq |
+| `list_conversations` with `conversation_id` | read | A conversation's newest messages, or those after a seq |
 
 Typical check after wiring a project: `create_conversation` with two test users, open the app signed in as one, `send_message` as the other, confirm the message appears and `list_conversations` shows `unread: 1`, then mark it read from the app.
 
