@@ -8,10 +8,6 @@
     "hibira-live-chat": {
       "type": "streamable-http",
       "url": "https://api.hibira.io/live-chat/mcp"
-    },
-    "gaya": {
-      "type": "streamable-http",
-      "url": "https://gaya.hibira.io/mcp"
     }
   }
 }

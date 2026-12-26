@@ -1,6 +1,6 @@
 # Hibira for Antigravity
 
-The Hibira plugin for Google Antigravity (the IDE, the desktop app and Antigravity CLI): the [Hibira MCP server](https://hibira.io/mcp-server), the Hibira Live Chat and Gaya MCP servers, and skills that teach the agent to wire Hibira realtime channels, push notifications, AI streaming, human approvals, in-app chat (Chat API), virtual waiting rooms and the Live Chat widget into your app.
+The Hibira plugin for Google Antigravity (the IDE, the desktop app and Antigravity CLI): the [Hibira MCP server](https://hibira.io/mcp-server), the Hibira Live Chat MCP server, and skills that teach the agent to wire Hibira realtime channels, push notifications, AI streaming, human approvals, in-app chat (Chat API), virtual waiting rooms and the Live Chat widget into your app.
 
 ## Install
 
@@ -16,7 +16,6 @@ All three MCP servers sign in with OAuth. There is no API key to paste: type `/m
 |---|---|
 | `hibira` MCP server (`https://hibira.io/mcp`) | List and create apps, read usage, send test events, watch the debug console, run waiting rooms, send push notifications, request approvals |
 | `hibira-live-chat` MCP server (`https://api.hibira.io/live-chat/mcp`) | Set up Live Chat single sign-on and check its tokens |
-| `gaya` MCP server (`https://gaya.hibira.io/mcp`) | Ask a group of AI personas for a second opinion |
 | `rules/hibira.md` | When to use which tool, and how to keep app secrets out of code |
 | Skills | Step-by-step guides for each Hibira product, used when the task matches |
 

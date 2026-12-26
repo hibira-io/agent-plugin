@@ -34,7 +34,7 @@ jobs:
           cp LICENSE "$OUT/LICENSE"
           cp -R skills/. "$OUT/skills/"
           {
-            printf -- '---\ntrigger: model_decision\ndescription: Use when the task involves Hibira (realtime channels, Pusher-compatible WebSockets, push notifications, approvals, waiting rooms, Chat API, Live Chat or Gaya) or the hibira MCP tools.\n---\n\n'
+            printf -- '---\ntrigger: model_decision\ndescription: Use when the task involves Hibira (realtime channels, Pusher-compatible WebSockets, push notifications, approvals, waiting rooms, Chat API or Live Chat) or the hibira MCP tools.\n---\n\n'
             cat GEMINI.md
           } > "$OUT/rules/hibira.md"
           bad=$(find "$OUT" -type f ! -name '*.md' ! -name '*.json' ! -name '*.png' ! -name LICENSE -print)
