@@ -161,9 +161,9 @@ jobs:
               server: 'hibira',
               url: read('.mcp.json').mcpServers.hibira?.url,
               demo: process.env.DEMO_URL,
-              // Skills for other products (Live Chat widget), their MCP servers
-              // and the coding-agent approval hooks stay out.
-              skip: new Set(['livechat-sso', 'livechat-widget', 'livechat-knowledge', 'approval-before-risky-actions']),
+              // The Live Chat widget skills load a script from outside the package,
+              // and approval-before-risky-actions runs a command: the scan flags both.
+              skip: new Set(['livechat-widget', 'livechat-knowledge', 'approval-before-risky-actions']),
             },
           ];
 
