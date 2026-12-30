@@ -1,7 +1,7 @@
 {
   "name": "hibira",
   "displayName": "Hibira",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "description": "Hibira realtime for Antigravity: the Hibira MCP server plus skills for wiring channels, push notifications, AI streaming, human approvals, waiting rooms and the Chat API into your app, and adding the Live Chat widget and knowledge base.",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
