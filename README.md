@@ -203,7 +203,7 @@ No plugin? Paste the short rules snippet from [hibira.io/mcp-server](https://hib
 
 The `check` workflow (`.github/workflows/check.yml`) checks on every push that each manifest carries the same version and MCP URLs (the merchant ops, approval hooks and Illusion plugins are checked against their own versions; Illusion's customer text is also checked for words that would reveal how it is built), and validates every plugin. The repo ships no script files, because the Claude plugin directory refuses them from publishers that are not Verified.
 
-For the ChatGPT plugin directory, the same workflow builds `hibira-chatgpt.zip` and attaches it to the run as an artifact (run it by hand from the Actions tab to set a demo video URL): the Codex manifest plus `openai/submission.json`, the `hibira` MCP server only (the directory takes one server per plugin) and every skill except the Live Chat widget, SSO and knowledge base and coding-agent approval hook ones. Upload it at platform.openai.com/plugins. The published listing is [Hibira in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af301f5f7c08191b8b2f2581e9bb44d).
+For the ChatGPT plugin directory, the same workflow builds `hibira-chatgpt.zip` and attaches it to the run as an artifact (run it by hand from the Actions tab to set a demo video URL): the Codex manifest plus `openai/submission.json`, the `hibira` MCP server only (the directory takes one server per plugin) and every skill except the Live Chat widget and knowledge base and coding-agent approval hook ones. Upload it at platform.openai.com/plugins. The published listing is [Hibira in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af301f5f7c08191b8b2f2581e9bb44d).
 
 ## License
 

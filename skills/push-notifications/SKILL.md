@@ -11,7 +11,7 @@ Hibira Push delivers to iOS (APNs), Android (FCM) and browsers (Web Push). It sp
 
 | Platform | Package | Notes |
 |---|---|---|
-| Web | `@hibira-io/push-web` package | Serve `/service-worker.js` at the site root containing `importScripts('https://unpkg.com/@hibira-io/push-web@1/dist/service-worker.js')`. Chrome, Edge, Firefox, Opera, Safari 16.4+ |
+| Web | `@hibira-io/push-web` package | Copy the package's own `dist/service-worker.js` into the site's public folder, so the site itself serves it at `/service-worker.js`. Copy it again when the package is updated. Chrome, Edge, Firefox, Opera, Safari 16.4+ |
 | iOS / macOS | Swift package `https://github.com/hibira-io/hibira-push-ios`, product `HibiraPush` | iOS 15+. Enable the Push Notifications capability |
 | Android | `hibira-push-android` via JitPack | Still needs a Firebase project and `google-services.json` |
 | Flutter | `hibira_push` | |
