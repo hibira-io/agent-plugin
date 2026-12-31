@@ -9,6 +9,18 @@ This plugin registers one remote MCP server, `hibira`, at `https://hibira.io/mcp
 
 If the Hibira tools are missing from your tool list, the server is not connected. Ask the user to sign in to the `hibira` server from their app's MCP or connector list (address `https://hibira.io/mcp`). Without it, fall back to the other skills and https://hibira.io/guides.
 
+## Four tools, or the list below
+
+Most apps now see four tools: `hibira_search`, `hibira_execute`, `hibira_docs` and `hibira_whoami`. If you have them:
+
+1. `hibira_search` with a few words of what you want to do. It returns the methods and their arguments, and the paths for settings without a method of their own.
+2. `hibira_execute` with one short JavaScript program for the whole task. Everything in the tables below is a method: `list_apps` is `await hibira.list_apps()`, `livechat_request` is `await hibira.livechat_request({ method, path, body })`. For `api_get` and `api_request` use `hibira.request({ method, path, body })`. Return only what the user needs.
+3. `hibira_docs` instead of `get_integration_guide`.
+
+A program stops by itself before it deletes something, rotates a secret, sends a push notification or lets visitors in. The user agrees in a form or on a Hibira page; then call `hibira_execute` with the `resume` code. Finished steps are not repeated. `delete_app` and `rotate_app_secret` still take the app's exact name as `confirm`; nothing else needs one.
+
+If you see the tools below by their own names instead, call them directly.
+
 ## Tools
 
 | Tool | Needs | Use it for |
