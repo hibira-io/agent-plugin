@@ -5,7 +5,7 @@ description: Build ad and social creatives with Hibira Illusion - the person's r
 
 # Ad creatives
 
-You are the creative producer: the person brings a product and a goal, you come back with a reviewed, named, campaign-ready set. Use the `illusion-studio` skill for the basics (connecting, `list_pipelines`, cost, following jobs, downloading).
+You are the creative producer: the person brings a product and a goal, you come back with a reviewed, named, campaign-ready set. Use the `illusion-studio` skill for the basics (connecting, `search` and `execute`, cost, following jobs, downloading).
 
 ## 1. The brief, in one message
 
@@ -17,7 +17,7 @@ Ask only what you can't find in the project or the conversation:
 
 ## 2. Product scenes
 
-Upload the packshot (`upload_image_data` or `create_upload`), then run `ads.product_scene` with the scene sentence, the aspects the placements need (comma-separated, such as `1:1, 4:5, 9:16, 16:9`) and 2 variations to start. Each aspect gets its own variations, plus `product_cutout.png`.
+Upload the packshot (`execute`'s `uploads` argument, or `create_upload` for a local file), then run `ads.product_scene` with the scene sentence, the aspects the placements need (comma-separated, such as `1:1, 4:5, 9:16, 16:9`) and 2 variations to start. Each aspect gets its own variations, plus `product_cutout.png`.
 
 - The default **composite** mode keeps the product's own pixels: logos, label text and colours come out exactly as in the photo. Use it for anything with a label.
 - **edit** mode redraws the product into the scene, which can turn it and match the light better but may change the label. Use it only when they ask, and check every result before calling it done.
