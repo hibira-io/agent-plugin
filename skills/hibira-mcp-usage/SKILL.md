@@ -17,7 +17,7 @@ Most apps now see four tools: `hibira_search`, `hibira_execute`, `hibira_docs` a
 2. `hibira_execute` with one short JavaScript program for the whole task. Everything in the tables below is a method: `list_apps` is `await hibira.list_apps()`, `livechat_request` is `await hibira.livechat_request({ method, path, body })`. For `api_get` and `api_request` use `hibira.request({ method, path, body })`. Return only what the user needs.
 3. `hibira_docs` instead of `get_integration_guide`.
 
-A program stops by itself before it deletes something, rotates a secret, sends a push notification or lets visitors in. The user agrees in a form or on a Hibira page; then call `hibira_execute` with the `resume` code. Finished steps are not repeated. `delete_app` and `rotate_app_secret` still take the app's exact name as `confirm`; nothing else needs one.
+A program does not stop before it deletes something, rotates a secret, sends a push notification or messages many people: it runs at once, within what the user allowed when they connected. So before you run one of these, show the user exactly what will go, be replaced or be sent, and to how many people, and wait for their yes. Changes to the team, API tokens, sign-in or approval rules stop with a link for the account's owner; after they approve, call `hibira_execute` with the `resume` code, and finished steps are not repeated. Anything that costs money (plans, add-ons, credits) is refused: tell the user they do it in the Hibira portal. `delete_app` and `rotate_app_secret` still take the app's exact name as `confirm`; nothing else needs one.
 
 If you see the tools below by their own names instead, call them directly.
 
