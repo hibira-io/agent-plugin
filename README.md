@@ -142,7 +142,7 @@ Clients that read the [Agent Plugins](https://agent-plugins.org) manifest (`plug
 
 **MCP servers**
 
-- `hibira` (`https://hibira.io/mcp`): list and create apps, read usage, get the setup guide for your SDK with your app's values filled in, send a test event and watch the debug console, see who is on which channel, configure and test webhooks, rotate a secret or delete an app (each only after you confirm the app's name), publish events, send push notifications, ask a person for approval, and run waiting rooms (create, open, pause, close, admit).
+- `hibira` (`https://hibira.io/mcp`): list and create apps, read usage, get the setup guide for your SDK with your app's values filled in, send a test event and watch the debug console, see who is on which channel, configure and test webhooks, rotate a secret or delete an app (only when you allowed deleting while connecting), publish events, send push notifications, ask a person for approval, and run waiting rooms (create, open, pause, close, admit).
 - `hibira-live-chat` (`https://api.hibira.io/live-chat/mcp`): for [Hibira Live Chat](https://hibira.io/live-chat) owners and admins. Read the workspace's single sign-on setup, get the signing code for your stack with your workspace filled in, check the tokens your code signs (without signing anyone in), list agents and turn on "only single sign-on". It never sees your SSO secret.
 
 Each server signs in separately, the first time you use it.
