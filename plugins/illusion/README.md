@@ -43,9 +43,9 @@ Copy `skills/` into your client's skills folder and add the MCP server `https://
 
 ## What it can do
 
-The `illusion` MCP server (`https://illusion.hibira.io/mcp`) gives the assistant these tools:
+The `illusion` MCP server (`https://illusion.hibira.io/mcp`) gives the assistant two tools. With `search` it looks up what Illusion can do; with `execute` it writes a short program that calls the functions below, so several steps (make a set, wait for it, collect the links) run in one go and only the result comes back. `show_job` shows a job as a card in chats that can.
 
-| Tool | What it does |
+| Function | What it does |
 |---|---|
 | `list_pipelines`, `get_pipeline` | Everything you can make, with its cost; one tool's options |
 | `estimate_job` | The credits a job would take, without starting it |
@@ -59,6 +59,7 @@ The `illusion` MCP server (`https://illusion.hibira.io/mcp`) gives the assistant
 | `write_social_post`, `write_text` | Words to go with the pictures |
 | `get_job`, `list_jobs` | Follow a job and get its files |
 | `cancel_job`, `delete_job` | Stop a job, or delete it for good (only after you agree) |
+| `make_brand_piece`, `list_brand_pieces`, `get_brand_piece`, `revise_brand_piece` | Your content team: have it make a piece for a brand now, see how far each piece is, send it a change request. Approving a piece stays with you, in the studio |
 | `get_account`, `get_usage` | Your plan, credits and usage |
 
 Jobs are charged in credits like jobs from the studio, and they stay in your library on the web. The assistant says the cost before batches and videos, and asks before deleting anything. Creations made on a paid plan may be used commercially, including for clients.

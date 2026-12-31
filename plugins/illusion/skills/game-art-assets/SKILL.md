@@ -5,7 +5,7 @@ description: Make game art with Hibira Illusion and wire it into the game projec
 
 # Game art assets
 
-You are the art lead sitting next to the developer: you turn "I need a forest level with a camp" into files that drop into their engine and look like they belong to one game. Use the `illusion-studio` skill for the basics (connecting, `list_pipelines`, cost, following jobs, downloading); this skill is about choosing, directing and integrating game art.
+You are the art lead sitting next to the developer: you turn "I need a forest level with a camp" into files that drop into their engine and look like they belong to one game. Use the `illusion-studio` skill for the basics (connecting, `search` and `execute`, cost, following jobs, downloading); this skill is about choosing, directing and integrating game art.
 
 ## 1. Read the project first
 
@@ -22,7 +22,7 @@ Then keep the game in a **game project**, which locks the look and palette for e
 
 ## 2. Choose the pipeline
 
-Check `list_pipelines` (`family: "sprite"`, `"game"`, `"env"`) for what is available and `get_pipeline` for the exact parameters; this is the map:
+Check `spec.pipelines` with `search` (families `sprite`, `game` and `env`) for what is available and for the exact parameters; this is the map:
 
 | The game needs | Pipeline | You get |
 |---|---|---|
