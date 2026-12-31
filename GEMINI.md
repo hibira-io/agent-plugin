@@ -13,6 +13,7 @@ Each server signs in with OAuth the first time it is used: Gemini CLI runs `/mcp
 
 ## How to work with Hibira
 
+- If you have `hibira_search` and `hibira_execute`, find the methods for the task with the first, then do the whole task in one short program with the second. The tools named below are then methods, such as `await hibira.list_apps()`, and `hibira_docs` has the setup guides. A program stops by itself where the user must agree; go on with the `resume` code after they did.
 - To add Hibira to a project, call `setup_project` first: it sets up every product the project needs and returns the env values and next steps. Then call `get_integration_guide` for the project's framework and follow it.
 - Pusher client and server libraries work unchanged: point them at the Hibira host from `get_app`. Moving from Pusher usually needs only new env values.
 - In a workflow or agent run, `publish_event` streams progress to the app's channels, `send_push` sends a push notification, and `request_approval` asks a person for a decision: share its link, then call `get_approval` until it is no longer pending.
@@ -21,7 +22,7 @@ Each server signs in with OAuth the first time it is used: Gemini CLI runs `/mcp
 
 ## Rules
 
-- App secrets are returned once, by `create_app` and `rotate_app_secret`. Write them only to a git-ignored env file (such as `.env`) or the user's secret store, never into source code, commits, chat output or client-side code. No other tool returns a secret; if one is needed, ask the user to copy it from the Hibira portal.
+- App secrets are returned once, by `create_app` and `rotate_app_secret`. Write them only to a git-ignored env file (such as `.env`) or the user's secret store, never into source code, commits, chat output or client-side code. No other tool returns a secret; a lost one can only be replaced with `rotate_app_secret`.
 - `delete_app` and `rotate_app_secret` are destructive. Show the user which app (name and ID) and what happens, wait for them to agree, then pass the app's exact name as `confirm`. Never delete or rotate an app the user did not ask about.
 - Ask before sending push notifications to real devices or changing a waiting room that people are in.
 - The skills in this extension (`realtime-integration`, `migrate-from-pusher`, `push-notifications`, `ai-streaming`, `agent-approvals`, `waiting-room`, `chat-api`, `chat-own-database`, `livechat-*`) hold the step-by-step instructions for each task. Without the MCP server, follow them and https://hibira.io/guides.
