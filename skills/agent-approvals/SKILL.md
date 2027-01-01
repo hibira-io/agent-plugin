@@ -1,19 +1,19 @@
 ---
 name: agent-approvals
-description: Ask a person to approve an AI agent's or workflow's action through Hibira, either with the MCP request_approval tool, the signed approvals HTTP API, or the @hibira-io/approvals live inbox. Use for human-in-the-loop flows, tool-call approval, refunds, deploys or anything an agent should not do alone.
+description: Ask a person to approve an AI agent's or workflow's action through Hibira, either from this chat with the Hibira tools, the signed approvals HTTP API, or the @hibira-io/approvals live inbox. Use for human-in-the-loop flows, tool-call approval, refunds, deploys or anything an agent should not do alone.
 ---
 
 # Human approvals with Hibira
 
 Three ways in, sharing one protocol (Hibira approvals protocol v1), so an inbox can show requests from all of them.
 
-## 1. Right now, from this agent: MCP tools
+## 1. Right now, from this chat
 
-`request_approval` with a title (at most 200 characters), optional details, 2 to 4 options (the first one means approved), an expiry, and optionally a channel and push interests. It returns a hosted link `https://hibira.io/approve/...`; anyone with the link can answer, and the first answer wins. Give the link to the user (or let the push notification carry it), then call `get_approval`, which waits up to 25 seconds per call, until the status is `approved`, `rejected` or `expired`. Do not take the action unless the status is `approved`.
+With `hibira_execute`, call `hibira.request_approval` with an `app_id`, a title (at most 200 characters), optional details, 2 to 4 options (the first one means approved), an expiry, and optionally a channel and push interests. It returns a hosted link `https://hibira.io/approve/...`; anyone with the link can answer, and the first answer wins. Give the link to the user (or let the push notification carry it), then call `hibira.get_approval({ approval_id, wait_seconds: 20 })`, which waits that long for an answer, until the status is `approved`, `rejected` or `expired`. Do not take the action unless the status is `approved`.
 
 ## 2. From a server or workflow: approvals HTTP API
 
-`POST /apps/APP_ID/approvals` and `GET /apps/APP_ID/approvals/{id}?wait=25`, signed with the app key and secret exactly like `POST /apps/APP_ID/events` (Pusher `auth_signature`, `body_md5`). Same fields and hosted page as the MCP tool. This is what the n8n, Make, Activepieces and Node-RED integrations use.
+`POST /apps/APP_ID/approvals` and `GET /apps/APP_ID/approvals/{id}?wait=25`, signed with the app key and secret exactly like `POST /apps/APP_ID/events` (Pusher `auth_signature`, `body_md5`). Same fields and hosted page as from the chat. This is what the n8n, Make, Activepieces and Node-RED integrations use.
 
 ## 3. In the product: `@hibira-io/approvals`
 

@@ -16,7 +16,7 @@ Hibira Push delivers to iOS (APNs), Android (FCM) and browsers (Web Push). It sp
 | Android | `hibira-push-android` via JitPack | Still needs a Firebase project and `google-services.json` |
 | Flutter | `hibira_push` | |
 
-If the Hibira MCP server is connected, `get_integration_guide` also has the push guides with the app's values filled in.
+If the Hibira tools are connected, `hibira_docs` also has the push guides with the app's values filled in.
 
 ```js
 import { Client } from '@hibira-io/push-web';
@@ -31,7 +31,7 @@ Apps outside the default cluster set the endpoint (`https://ws-<cluster>.hibira.
 ## Sending
 
 - From a server: any Beams server SDK pointed at the Hibira host, authenticated with the instance's secret key (server only). Publish to **interests** (topics a device subscribed to) or to **users** (IDs you authenticate with a token from your backend).
-- From an agent: the MCP tool `send_push` (interests or user IDs, title, body, optional tap URL). Confirm with the user before sending to real devices.
+- From an agent: `hibira.send_push` in `hibira_execute` (interests or user IDs, title, body, optional tap URL). It sends at once: show the user the text and who gets it, and wait for their yes.
 
 ## Limits
 

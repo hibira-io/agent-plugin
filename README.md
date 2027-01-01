@@ -153,6 +153,7 @@ Each server signs in separately, the first time you use it.
 |---|---|
 | `get-started` | First run: sign in, pick or create an app, send a first test event |
 | `hibira-mcp-usage` | When and how to call the MCP tools safely |
+| `live-polls` | Live polls, word clouds, ratings and audience Q&A on a page people open on their phones |
 | `realtime-integration` | Channels in web, mobile and backend projects (pusher-js, Laravel, Flutter, server SDKs) |
 | `migrate-from-pusher` | Moving a Pusher Channels or Beams project to Hibira |
 | `push-notifications` | Hibira Push for iOS, Android and browsers |

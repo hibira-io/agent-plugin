@@ -1,6 +1,6 @@
 ---
 name: livechat-api
-description: Connect a business's own systems to Hibira Live Chat with its REST API and webhooks - sync conversations to a CRM, let a bot reply, receive signed events for new chats, messages, closes and ratings - or change a workspace's settings, teams, business hours, saved replies, AI knowledge and webhooks with the hibira MCP server's livechat tools. Use when the user mentions the Live Chat API, Live Chat webhooks, Hibira-Signature, or managing Live Chat from code, CI or Terraform.
+description: Connect a business's own systems to Hibira Live Chat with its REST API and webhooks - sync conversations to a CRM, let a bot reply, receive signed events for new chats, messages, closes and ratings - or change a workspace's settings, teams, business hours, saved replies, AI knowledge and webhooks from this chat with the Hibira tools. Use when the user mentions the Live Chat API, Live Chat webhooks, Hibira-Signature, or managing Live Chat from code, CI or Terraform.
 ---
 
 # Hibira Live Chat REST API and webhooks
@@ -11,7 +11,7 @@ Base URL `https://api.hibira.io/live-chat/v1`, JSON in and out, `Authorization: 
 
 - **A workspace API key** (`lck_...`) for a server that runs on its own (CRM sync, a bot, a webhook handler). An owner or admin makes it in Settings › API & webhooks (`https://hibira.io/portal/live-chat/developers`); it is shown once. Scope `read` only looks, `write` also replies, assigns and closes, `admin` also changes settings, webhooks and knowledge. Ask for the narrowest scope that does the job. You cannot create it for them through the portal; tell them which scope to pick.
 - **A hibira.io API token** (`hkb_pat_...`) for scripts, CI and Terraform: send `Hibira-Workspace: ws_...` with it. It acts as the person, with their role in that workspace. `GET /v1/workspaces` lists their workspaces. Only a personal token may create workspace keys (`POST /v1/api-keys`).
-- **Inside this chat**, with the `hibira` MCP server connected: `list_livechat_workspaces`, then `livechat_get` / `livechat_request` call the same API as the signed-in person. No key to handle.
+- **Inside this chat**, with the Hibira tools connected: in `hibira_execute`, `hibira.list_livechat_workspaces({})`, then `hibira.livechat_request({ method, path, body, workspace })` calls the same API as the signed-in person. No key to handle.
 
 Keys and tokens are secrets: put them in a git-ignored env file or the host's secret store (as `HIBIRA_LIVECHAT_KEY`), never in code, commits, the browser or this chat.
 
@@ -32,7 +32,7 @@ Limits: 10 requests a second per key (bursts of 60); `429` carries `Retry-After`
 
 ## Webhooks
 
-1. Add the endpoint: Settings › API & webhooks, or `POST /v1/webhooks {url, events}` with an admin key or token (`livechat_request` from here). The URL must be public `https://`. The response's `secret` (`lcwh_...`) is shown once: store it as `HIBIRA_LIVECHAT_WEBHOOK_SECRET`.
+1. Add the endpoint: Settings › API & webhooks, or `POST /v1/webhooks {url, events}` with an admin key or token (`hibira.livechat_request` from here). The URL must be public `https://`. The response's `secret` (`lcwh_...`) is shown once: store it as `HIBIRA_LIVECHAT_WEBHOOK_SECRET`.
 2. Events: `conversation.created`, `message.created`, `conversation.assigned`, `conversation.team_changed`, `conversation.closed`, `conversation.reopened`, `conversation.rated`. Subscribe only to what the handler uses.
 3. Each POST is one event: `{id, type, created_at, workspace_id, data: {conversation, message?}}`.
 4. In the handler, read the **raw body**, then check `Hibira-Signature: t=<ts>,v1=<hex>` where `v1 = HMAC-SHA256(secret, "<ts>.<raw body>")`; compare in constant time and refuse a `t` older than 5 minutes. Drop repeats by `Hibira-Webhook-Id`.
@@ -58,4 +58,4 @@ A bot answers with `POST .../messages` (as its own agent via `agent_id`), shows 
 
 ## Changing settings from here
 
-Read first with `livechat_get`, change only what the user asked with `livechat_request`, and say what changed: every change is in the workspace's activity log under the person. `DELETE` and secret rotations need a token with delete access; confirm with the user before them.
+Read first (`hibira.livechat_request({ method: 'GET', path: '/settings' })`), change only what the user asked, and say what changed: every change is in the workspace's activity log under the person. A `DELETE` or a new secret happens at once and can't be taken back, so show the user what will go and wait for their yes.

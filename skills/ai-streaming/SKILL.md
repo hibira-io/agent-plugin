@@ -41,5 +41,5 @@ In the chat route, start `streamText` and hand its UI message stream to `publish
 
 - Add an auth route (`/api/hibira/auth`) that checks the user owns the chat before signing `private-ai-chat-{chatId}`; otherwise anyone could read another user's answers.
 - The app secret stays on the server.
-- For plain agent progress (not `useChat`), publish small events with the server SDK or the MCP tool `publish_event`; keep each event small (the payload limit is 4 KB on Free and 10 KB or more on paid plans).
+- For plain agent progress (not `useChat`), publish small events with the server SDK or `hibira.publish_event` in `hibira_execute`; keep each event small (the payload limit is 4 KB on Free and 10 KB or more on paid plans).
 - For tool calls that need a person's OK, see the `agent-approvals` skill.
