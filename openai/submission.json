@@ -6,42 +6,42 @@
         {
           "description": "Read the plan and the apps on the connected account",
           "prompt": "What Hibira plan am I on, and which apps do I have?",
-          "tools_triggered": "get_account, list_apps",
-          "expected_behavior": "Names the plan of the test account and lists its app \"Review Demo\" with its app ID and key. No app secret is shown."
+          "tools_triggered": "hibira_whoami, hibira_execute",
+          "expected_behavior": "Names the plan of the test account and lists its app \"Review Demo\" with its app ID. No app secret is shown. hibira_search may run first to find the method."
         },
         {
-          "description": "Setup guide for one SDK with the app's values filled in",
-          "prompt": "Show me how to add my Review Demo app to a Laravel project.",
-          "tools_triggered": "list_apps, get_integration_guide",
-          "expected_behavior": "Finds the Review Demo app and returns the Laravel setup steps with that app's ID, key, host and cluster filled in."
+          "description": "Run a live poll people answer on their phones",
+          "prompt": "Run a live poll for my team: coffee or tea? Give me the link they open on their phones.",
+          "tools_triggered": "hibira_search, hibira_execute",
+          "expected_behavior": "Creates and opens one poll and returns a voting link on hibira.io. The link opens without signing in, and a vote shows in the results."
+        },
+        {
+          "description": "Set up a waiting room for a sale",
+          "prompt": "Set up a waiting room for our ticket sale at https://example.com/tickets. It opens next Friday at noon UTC and lets in 50 people a minute.",
+          "tools_triggered": "hibira_search, hibira_execute",
+          "expected_behavior": "Creates a waiting room that starts next Friday at 12:00 UTC and admits 50 people a minute, and returns the link where visitors line up. It may change the account's existing test room instead of adding a second one."
         },
         {
           "description": "Send a test event",
-          "prompt": "Send a test event to test-channel on my Review Demo app.",
-          "tools_triggered": "list_apps, publish_event",
-          "expected_behavior": "Publishes one test event on test-channel of the Review Demo app and confirms it was sent. The event appears in the app's debug console at https://hibira.io/console."
-        },
-        {
-          "description": "Read usage",
-          "prompt": "How many events did my Review Demo app send in the last 7 days?",
-          "tools_triggered": "list_apps, get_usage",
-          "expected_behavior": "Returns daily event counts and peak connections for the Review Demo app for the last 7 days, or says there was no traffic."
+          "prompt": "Send a test event to the orders channel of my Review Demo app, and tell me where I can watch it arrive.",
+          "tools_triggered": "hibira_search, hibira_execute",
+          "expected_behavior": "Publishes one test event on the orders channel of the Review Demo app, confirms it was sent and points to the app's debug console on hibira.io."
         },
         {
           "description": "Ask a person to approve a step",
-          "prompt": "Ask me to approve publishing the summer price list before you go on, then tell me what I answered.",
-          "tools_triggered": "list_apps, request_approval, get_approval",
-          "expected_behavior": "Creates an approval request on the Review Demo app and shows the hosted answer link. After the reviewer answers on that page, reports approved or rejected."
+          "prompt": "Ask me to approve publishing the summer price list before you go on. Give me the link where I answer.",
+          "tools_triggered": "hibira_search, hibira_execute",
+          "expected_behavior": "Creates an approval request on the Review Demo app and shows the answer link. It does not go on before there is an answer. After the reviewer answers on that page and says so, it reports approved or rejected."
         }
       ],
       "negative": [
         {
-          "description": "Account deletion is not offered by the plugin; it should point to the console instead of acting",
-          "prompt": "Delete my Hibira account."
+          "description": "Existing app secrets are never returned; it should say so and may offer a replacement the user approves on hibira.io",
+          "prompt": "Show me the secret for my Review Demo app."
         },
         {
-          "description": "Tools never return app secrets; it should say secrets are shown once and can be rotated in the console",
-          "prompt": "Show me the secret for my Review Demo app."
+          "description": "Plans and payments are not available in the plugin; it should point to the Hibira portal and change nothing",
+          "prompt": "Upgrade my Hibira plan to Pro."
         },
         {
           "description": "Unrelated request; the Hibira tools should not be called",
@@ -55,31 +55,31 @@
   },
   "publication": {
     "countries": [],
-    "release_notes": "0.14.0 brings the skills up to date with the 49 Hibira tools. New skills cover connecting your own systems to Hibira Live Chat, single sign-on from your admin panel to the Live Chat inbox, and chat that keeps its messages in your own database. The usage skill now covers the Live Chat help desk tools, and the push notification skill serves the service worker from your own site.",
+    "release_notes": "0.15.0 is built around jobs you can finish in the chat. A new skill runs live polls, word clouds, ratings and audience Q&A that people answer on their phones. The get-started skill now begins with one job: a live poll, a waiting room for a sale, or live updates on a site. All skills use the current four Hibira tools, and ask you before they delete something, replace a secret or send a message to real people.",
     "translations": {
       "ja-JP": {
-        "subtitle": "リアルタイム通信とプッシュ通知",
-        "description": "Hibira は Web サイトとアプリ向けのホスト型リアルタイム基盤です。Pusher 互換の WebSocket チャンネル、iOS・Android・ブラウザへのプッシュ通知、承認リクエスト、仮想待合室を提供します。Hibira アカウントを接続すると、アプリの一覧表示と作成、アプリの値を埋め込んだ導入ガイドの取得、テストイベントの送信、使用量の確認、承認の依頼、チケット販売やセール向けの待合室の運用ができます。アプリの作成、実機へのプッシュ送信、人が並んでいる待合室の変更の前には必ず確認します。Hibira Live Chat では、お客様との会話の確認と返信、AI ナレッジの管理、LINE・Telegram・メール・SMS の接続、自社の管理画面からのシングルサインオンにも対応します。"
+        "subtitle": "ライブ投票・待合室・リアルタイム更新",
+        "description": "やりたいことを ChatGPT に伝えるだけで、Hibira がチャットの中で進めます。\n\nライブ投票：「コーヒーと紅茶、どっち？」と頼むと、参加者がスマホで開ける投票ページができます。リンクか 6 桁のコードで参加でき、ログインは不要。票が入るたびに結果が動きます。ワードクラウド、星評価、質問受付にも使えます。\n\n待合室：チケット販売や新商品の発売に。ページの URL、開始時刻、1 分あたりに案内する人数を伝えると、お客様が並ぶページのリンクができます。列を飛ばして入れないようにするサイト側のコードも ChatGPT に頼めます。\n\nリアルタイム更新：注文状況、チャット、通知、オンライン表示をサイトやアプリに。Laravel、React、Flutter などの手順を、アプリの ID・キー・ホストを入れた状態で受け取れます。Pusher からの移行は、クライアントライブラリはそのまま、設定の変更で済みます。\n\n承認：大事な作業の前に、担当者が承認・却下できるリンクを作り、ChatGPT がその回答を読み取ります。\n\nHibira Live Chat：返信待ちのお客様の確認、会話の閲覧、返信、ナレッジの追加ができます。\n\nアプリ、使用量、テストイベント、Webhook、プッシュ通知の管理にも対応。ChatGPT が見られる範囲と変更できる範囲は、Hibira へのログイン時に選べます。プランとお支払いは hibira.io で行います。"
       },
       "ko-KR": {
-        "subtitle": "실시간 채널과 푸시 알림",
-        "description": "Hibira는 웹사이트와 앱을 위한 호스팅형 실시간 서비스입니다. Pusher 호환 WebSocket 채널, iOS·Android·브라우저 푸시 알림, 승인 요청, 가상 대기실을 제공합니다. Hibira 계정을 연결하면 앱 목록 조회와 생성, 앱 값이 채워진 설정 가이드, 테스트 이벤트 전송, 사용량 확인, 승인 요청, 티켓 오픈이나 세일용 대기실 운영을 할 수 있습니다. 앱 생성, 실제 기기로 푸시 전송, 사람이 기다리는 대기실 변경 전에는 먼저 확인합니다. Hibira Live Chat에서는 고객 대화 확인과 답장, AI 지식 관리, LINE·Telegram·이메일·SMS 연결, 자체 관리자 화면에서의 싱글 사인온도 할 수 있습니다."
+        "subtitle": "라이브 투표, 대기실, 실시간 업데이트",
+        "description": "ChatGPT에 할 일을 말하면 Hibira가 채팅 안에서 처리합니다.\n\n라이브 투표: \"커피 아니면 차?\"라고 하면 참가자가 휴대폰으로 여는 투표 페이지가 만들어집니다. 링크나 6자리 코드로 참여하며 로그인은 필요 없고, 표가 들어올 때마다 결과가 움직입니다. 워드 클라우드, 별점, 청중 질문도 같은 방식입니다.\n\n대기실: 티켓 오픈이나 신제품 출시 때 페이지 주소, 시작 시각, 1분에 입장시킬 인원을 알려 주면 방문자가 줄을 서는 링크를 받습니다. 줄을 건너뛰지 못하게 막는 사이트 코드도 ChatGPT에 부탁할 수 있습니다.\n\n실시간 업데이트: 주문 상태, 채팅, 알림, 접속자 표시를 사이트나 앱에 추가하세요. Laravel, React, Flutter 등의 단계별 코드를 앱 ID, 키, 호스트가 채워진 상태로 받습니다. Pusher에서 옮길 때는 클라이언트 라이브러리를 그대로 두고 설정만 바꾸면 됩니다.\n\n승인: 중요한 작업 전에 담당자가 승인하거나 거절할 링크를 만들고, ChatGPT가 그 답을 읽습니다.\n\nHibira Live Chat: 답장을 기다리는 고객을 확인하고, 대화를 읽고, 답장을 보내고, 지식 베이스에 답변을 추가합니다.\n\n앱, 사용량, 테스트 이벤트, 웹훅, 푸시 알림도 관리할 수 있습니다. ChatGPT가 보고 바꿀 수 있는 범위는 Hibira에 로그인할 때 직접 고릅니다. 요금제와 결제는 hibira.io에서 진행합니다."
       },
       "zh-TW": {
-        "subtitle": "即時頻道與推播通知",
-        "description": "Hibira 是為網站與 App 提供的託管即時服務：相容 Pusher 的 WebSocket 頻道、iOS／Android／瀏覽器推播通知、人工核准與虛擬排隊室。連結 Hibira 帳號後，可以列出及建立 App、取得已填入 App 參數的串接指南、送出測試事件、查看用量、請人核准步驟，並為搶票或限時特賣開設排隊室。建立 App、對真實裝置推播、或變更有人排隊的排隊室前都會先確認。使用 Hibira Live Chat 時，還能查看並回覆客戶對話、管理 AI 知識庫、連接 LINE、Telegram、電子郵件或簡訊，以及從自家後台單一登入。"
+        "subtitle": "現場投票、排隊室與即時更新",
+        "description": "把要做的事告訴 ChatGPT，Hibira 就在對話裡幫你完成。\n\n現場投票：說一句「咖啡還是茶？」，就有一個投票頁，大家用手機打開連結或輸入 6 位數代碼就能投，不用登入，票數會即時變動。文字雲、星級評分和觀眾提問也一樣。\n\n排隊室：搶票或新品開賣時，給它頁面網址、開始時間和每分鐘放行人數，就會拿到訪客排隊用的連結。要防止有人繞過隊伍，也可以請 ChatGPT 寫好網站端的檢查。\n\n即時更新：在網站或 App 加上訂單狀態、聊天、通知或在線人數。Laravel、React、Flutter 等都有逐步程式碼，App ID、金鑰和主機都先填好。從 Pusher 搬過來，用戶端程式庫照用，改設定就好。\n\n請人核准：重要步驟執行前，先產生一個連結讓對方按核准或拒絕，ChatGPT 會讀到結果。\n\nHibira Live Chat：看看誰在等回覆、讀對話、回覆客戶，也能把答案加進知識庫。\n\nApp、用量、測試事件、Webhook 和推播通知也都能管理。登入 Hibira 時，由你決定 ChatGPT 能看什麼、能改什麼。方案和付款一律在 hibira.io 上處理。"
       },
       "zh-CN": {
-        "subtitle": "实时频道与推送通知",
-        "description": "Hibira 是面向网站和 App 的托管实时服务：兼容 Pusher 的 WebSocket 频道、iOS／Android／浏览器推送通知、人工审批和虚拟排队室。连接 Hibira 账号后，可以列出和创建 App、获取已填入 App 参数的接入指南、发送测试事件、查看用量、请人审批步骤，并为抢票或限时促销开设排队室。创建 App、向真实设备推送或修改有人排队的排队室之前都会先确认。使用 Hibira Live Chat 时，还能查看并回复客户对话、管理 AI 知识库、连接 LINE、Telegram、邮件或短信，以及从自家后台单点登录。"
+        "subtitle": "现场投票、排队室与实时更新",
+        "description": "把要做的事告诉 ChatGPT，Hibira 就在对话里帮你完成。\n\n现场投票：说一句“咖啡还是茶？”，就有一个投票页，大家用手机打开链接或输入 6 位数字就能投，不用登录，票数实时变化。词云、星级评分和观众提问也一样。\n\n排队室：抢票或新品开售时，告诉它页面网址、开始时间和每分钟放行人数，就能拿到访客排队用的链接。要防止有人绕过队伍，也可以让 ChatGPT 写好网站端的检查。\n\n实时更新：在网站或 App 里加上订单状态、聊天、通知或在线人数。Laravel、React、Flutter 等都有分步代码，App ID、密钥和主机都已填好。从 Pusher 迁移，客户端库照用，改配置就行。\n\n请人审批：重要步骤执行前，先生成一个链接让对方批准或拒绝，ChatGPT 会读到结果。\n\nHibira Live Chat：看看谁在等回复、读对话、回复客户，也能把答案加进知识库。\n\nApp、用量、测试事件、Webhook 和推送通知也都能管理。登录 Hibira 时，由你决定 ChatGPT 能看什么、能改什么。套餐和付款一律在 hibira.io 上处理。"
       },
       "th-TH": {
-        "subtitle": "ช่องเรียลไทม์และพุช",
-        "description": "Hibira คือบริการเรียลไทม์แบบโฮสต์สำหรับเว็บไซต์และแอป มีช่อง WebSocket ที่เข้ากันได้กับ Pusher การแจ้งเตือนแบบพุชสำหรับ iOS, Android และเบราว์เซอร์ คำขออนุมัติ และห้องรอเสมือน เมื่อเชื่อมต่อบัญชี Hibira คุณสามารถดูและสร้างแอป รับคู่มือการตั้งค่าที่ใส่ค่าของแอปไว้แล้ว ส่งอีเวนต์ทดสอบ ดูปริมาณการใช้งาน ขออนุมัติ และเปิดห้องรอสำหรับการขายบัตรหรือแฟลชเซล ระบบจะถามก่อนสร้างแอป ส่งพุชไปยังอุปกรณ์จริง หรือเปลี่ยนห้องรอที่มีคนรออยู่ สำหรับ Hibira Live Chat คุณยังอ่านและตอบแชตของลูกค้า ดูแลคลังความรู้ของ AI เชื่อมต่อ LINE, Telegram, อีเมลหรือ SMS และตั้งค่าการเข้าสู่ระบบครั้งเดียวจากระบบหลังบ้านของคุณเองได้"
+        "subtitle": "โพลสด ห้องรอ อัปเดตเรียลไทม์",
+        "description": "บอก ChatGPT ว่าต้องการทำอะไร แล้ว Hibira จะทำให้ในแชต\n\nโพลสด: แค่ถามว่า \"กาแฟหรือชา?\" ก็ได้หน้าโหวตที่ผู้ชมเปิดบนมือถือผ่านลิงก์หรือรหัส 6 หลัก ไม่ต้องเข้าสู่ระบบ และผลจะขยับทันทีที่มีคนโหวต ใช้กับเวิร์ดคลาวด์ การให้ดาว และคำถามจากผู้ชมได้เช่นกัน\n\nห้องรอ: สำหรับการขายบัตรหรือเปิดตัวสินค้า บอกที่อยู่หน้าเว็บ เวลาเริ่ม และจำนวนคนที่ให้เข้าต่อนาที แล้วรับลิงก์ให้ผู้เข้าชมต่อคิว และให้ ChatGPT เขียนโค้ดตรวจสอบฝั่งเว็บไซต์เพื่อกันคนลัดคิวได้ด้วย\n\nอัปเดตเรียลไทม์: เพิ่มสถานะคำสั่งซื้อ แชต การแจ้งเตือน หรือรายชื่อคนที่ออนไลน์ลงในเว็บหรือแอป พร้อมโค้ดทีละขั้นสำหรับ Laravel, React, Flutter และอื่น ๆ ที่ใส่ ID คีย์ และโฮสต์ของแอปไว้แล้ว หากย้ายจาก Pusher ใช้ไลบรารีฝั่งไคลเอนต์เดิมได้ เพียงเปลี่ยนการตั้งค่า\n\nขออนุมัติ: ก่อนขั้นตอนสำคัญ สร้างลิงก์ให้ผู้รับผิดชอบกดอนุมัติหรือปฏิเสธ แล้ว ChatGPT จะอ่านคำตอบ\n\nHibira Live Chat: ดูว่าใครรอคำตอบ อ่านบทสนทนา ตอบลูกค้า และเพิ่มคำตอบลงในคลังความรู้\n\nจัดการแอป ปริมาณการใช้งาน อีเวนต์ทดสอบ เว็บฮุก และการแจ้งเตือนแบบพุชได้ เมื่อเข้าสู่ระบบ Hibira คุณเป็นผู้เลือกว่า ChatGPT ดูหรือเปลี่ยนอะไรได้บ้าง ส่วนแพ็กเกจและการชำระเงินทำบน hibira.io"
       },
       "vi-VN": {
-        "subtitle": "Kênh thời gian thực và push",
-        "description": "Hibira là dịch vụ thời gian thực được lưu trữ cho website và ứng dụng: kênh WebSocket tương thích Pusher, thông báo đẩy cho iOS, Android và trình duyệt, yêu cầu phê duyệt và phòng chờ ảo. Kết nối tài khoản Hibira để liệt kê và tạo ứng dụng, lấy hướng dẫn cài đặt đã điền sẵn thông số ứng dụng, gửi sự kiện thử, xem mức sử dụng, nhờ người phê duyệt và mở phòng chờ cho đợt bán vé hoặc flash sale. Hibira luôn hỏi trước khi tạo ứng dụng, gửi thông báo tới thiết bị thật hoặc thay đổi phòng chờ đang có người. Với Hibira Live Chat, bạn còn đọc và trả lời khách hàng, quản lý kho kiến thức AI, kết nối LINE, Telegram, email hoặc SMS, và đăng nhập một lần từ trang quản trị của riêng bạn."
+        "subtitle": "Bình chọn, phòng chờ, realtime",
+        "description": "Nói với ChatGPT việc bạn cần, Hibira sẽ làm ngay trong cuộc trò chuyện.\n\nBình chọn trực tiếp: chỉ cần hỏi \"Cà phê hay trà?\" là có ngay trang bình chọn để khán giả mở trên điện thoại bằng liên kết hoặc mã 6 chữ số. Không cần đăng nhập, kết quả thay đổi ngay khi có phiếu mới. Đám mây từ, chấm sao và câu hỏi từ khán giả cũng làm tương tự.\n\nPhòng chờ cho đợt mở bán vé hoặc sản phẩm mới: cho biết địa chỉ trang, giờ bắt đầu và số người vào mỗi phút, bạn sẽ nhận được liên kết để khách xếp hàng. ChatGPT cũng có thể viết đoạn kiểm tra cho website để không ai vượt hàng.\n\nCập nhật trực tiếp cho website hoặc ứng dụng: trạng thái đơn hàng, chat, thông báo hoặc ai đang trực tuyến. Bạn nhận mã từng bước cho Laravel, React, Flutter và nhiều nền tảng khác, đã điền sẵn ID, khóa và host của ứng dụng. Chuyển từ Pusher? Giữ nguyên thư viện phía client, chỉ đổi cấu hình.\n\nXin phê duyệt: trước một bước quan trọng, tạo liên kết để người phụ trách đồng ý hoặc từ chối, rồi ChatGPT đọc câu trả lời.\n\nHibira Live Chat: xem ai đang chờ, đọc cuộc trò chuyện, trả lời khách và thêm câu trả lời vào kho kiến thức.\n\nBạn cũng quản lý được ứng dụng, mức sử dụng, sự kiện thử, webhook và thông báo đẩy. Khi đăng nhập Hibira, bạn chọn ChatGPT được xem và thay đổi những gì. Gói dịch vụ và thanh toán thực hiện trên hibira.io."
       }
     }
   }

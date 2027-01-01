@@ -25,7 +25,7 @@ Pick customer-managed when the user says messages must stay in their database or
 
 ## Set up by framework
 
-Always set up Hibira Realtime first (`realtime-integration` skill, or `setup_project` with the MCP server). Then:
+Always set up Hibira Realtime first (`realtime-integration` skill, or `hibira.setup_project` with the Hibira tools connected). Then:
 
 | Framework | Package | Steps |
 |---|---|---|
@@ -52,7 +52,7 @@ Check the package README or registry for the current version before naming one.
 ## Check it works
 
 - **Conformance suite** (any backend): add `@hibira-io/chat-ui` as a dev dependency and run its `hibira-chat-conformance` suite against the backend with three test users, as its `spec/` README describes. All tests should pass. It checks 404 for outsiders, idempotent retries, gap-free `seq` under concurrent sends, edits and deletes through sync, revoked access and tenant isolation.
-- **Hints carry no content:** with the MCP server, `watch_debug_events` on the app while sending a message. The `private-chat.*` events should show only `seq`, `rev` and user IDs, never text or names.
+- **Hints carry no content:** with the Hibira tools connected, run `hibira.watch_debug_events({ app_id, seconds: 15 })` in `hibira_execute` while sending a message. The `private-chat.*` events should show only `seq`, `rev` and user IDs, never text or names.
 - Two signed-in browsers in one conversation: a message appears in the other within a second, and an outsider gets 404 and is refused by channel auth.
 
 ## Rules

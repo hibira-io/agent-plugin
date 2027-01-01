@@ -9,7 +9,7 @@ Hibira is a hosted WebSocket service that speaks the **Pusher Channels protocol*
 
 ## Get the exact setup
 
-If the Hibira MCP server is connected, call `get_integration_guide` for the project's SDK and follow it: it carries the app's real ID, key, host and cluster. Otherwise the guides are at https://hibira.io/guides. Hibira's own packages:
+If the Hibira tools are connected, call `hibira_docs` with the project's framework and the `app_id`, and follow it: it carries the app's real ID, key, host and cluster. Otherwise the guides are at https://hibira.io/guides. Hibira's own packages:
 
 | Stack | Package |
 |---|---|
@@ -22,7 +22,7 @@ If the Hibira MCP server is connected, call `get_integration_guide` for the proj
 
 Always pass host, port and TLS. The libraries default to pusher.com and silently connect there otherwise.
 
-- Host: `ws.hibira.io` (or the regional host `get_app` reports, `ws-<cluster>.hibira.io`), port 443, TLS on.
+- Host: `ws.hibira.io` (or the regional host `hibira.get_app` reports, `ws-<cluster>.hibira.io`), port 443, TLS on.
 - Cluster: the app's cluster (`hkg`, `tyo` or `sin`). Libraries that require a cluster ignore it once the host is set, but still need a value.
 
 ```js
@@ -73,4 +73,4 @@ await hibira.trigger('orders', 'order-shipped', { id: 1024 });
 
 ## Verify
 
-Publish a test event (MCP `publish_event` with `test: true`, or the Debug console on the app page) on a channel the code subscribes to and watch it arrive. Tell the user which files changed and where to fill in the secret.
+Publish a test event (`hibira.publish_event` with `test: true` in `hibira_execute`, or the Debug console on the app page) on a channel the code subscribes to and watch it arrive. Tell the user which files changed and where to fill in the secret.

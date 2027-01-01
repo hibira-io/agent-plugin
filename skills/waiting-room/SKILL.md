@@ -11,21 +11,37 @@ Two jobs: **run the room** (create, open, pause, close, admit) and **protect the
 
 ## 1. Run the room
 
-### With the Hibira MCP server (preferred)
+### With the Hibira tools (preferred)
 
-| Tool | Use it for |
+Ask for what is missing: the page's address, when the sale opens (date and time zone) and how many people to let in per minute. Then, with `hibira_execute`:
+
+```js
+const before = await hibira.list_waiting_rooms({});
+const room = await hibira.set_waiting_room({
+  room: 'ticket-sale',
+  title: 'Ticket sale',
+  admit_per_minute: 50,
+  starts_at: '2027-03-05T12:00:00+08:00',
+  return_urls: ['https://shop.example.com/tickets'],
+});
+return { before, room };
+```
+
+No Realtime app is needed: leave `app_id` out. Give the user the waiting page's link for visitors, and say that the site still has to check the pass (part 2): until then, people who know the page's address can go around the line.
+
+| Method | Use it for |
 |---|---|
-| `list_waiting_rooms` | The app's rooms with live counters (waiting, admitted, rate, state) |
-| `list_waiting_rooms` with `room` | One room, for example to watch the queue during a drop |
-| `set_waiting_room` | Create a room or change it: `admit_per_minute`, `state` (`open`, `paused`, `closed` = sold out), `starts_at`, `title`, `notice`, `return_urls`, `pass_ttl_seconds` |
-| `admit_waiting_room` | Let the next N people in right now (also while paused) |
+| `hibira.list_waiting_rooms` | The rooms with live counters (waiting, admitted, rate, state); with `room`, one room, for example to watch the line during a drop |
+| `hibira.set_waiting_room` | Create a room or change it: `admit_per_minute`, `state` (`open`, `paused`, `closed` = sold out), `starts_at`, `title`, `notice`, `return_urls`, `pass_ttl_seconds` |
+| `hibira.admit_waiting_room` | Let the next N people in right now (also while paused) |
 
 Rules:
 
 - `return_urls` **must** include the page visitors come back to (same host, path prefix; https, or http for localhost). Otherwise the waiting page refuses to send them there.
 - Create a room `paused` (or with `starts_at`) when the sale has not started; numbers are still handed out in arrival order.
-- Ask the user before changing a room that has people waiting: pausing stops the line, `closed` refuses new visitors, and a big `admit_waiting_room` count can flood the page you are protecting.
-- If these tools are missing, the MCP server is not connected or is older. Use the signed HTTP API instead.
+- Ask the user before changing a room that has people waiting: pausing stops the line, `closed` refuses new visitors, and a big `admit_waiting_room` count can flood the page you are protecting. These run at once, so wait for the user's yes.
+- Look at the rooms there are first: `set_waiting_room` with the ID of an existing room changes that room.
+- If the Hibira tools are missing, use the signed HTTP API instead.
 
 ### With the signed HTTP API
 
@@ -54,7 +70,7 @@ A middleware, in any language:
 
 1. If the request has `?hibira_pass=PASS`, verify it. If valid, set an HttpOnly, Secure, SameSite=Lax cookie `hibira_wr_ROOM` with the pass (expire it at the pass's `exp`) and redirect to the same URL without the parameter.
 2. If the cookie holds a valid pass, serve the page.
-3. Otherwise redirect GET requests to `https://ws.hibira.io/wait/APP_KEY/ROOM?return=<this URL, urlencoded>` (use the host `get_app` reports when the app is on a regional cluster) and answer other methods with 403.
+3. Otherwise redirect GET requests to `https://ws.hibira.io/wait/APP_KEY/ROOM?return=<this URL, urlencoded>` (use the host `hibira.get_app` reports when the app is on a regional cluster) and answer other methods with 403.
 
 Verify a pass: it is `PAYLOAD.SIG`, both base64url. `SIG` must equal `HMAC-SHA256(app_secret, "hibira-waitroom-pass." + PAYLOAD)` (constant-time compare). `PAYLOAD` decodes to `{"v":1,"app":"APP_ID","room":"ROOM","n":42,"tid":"...","iat":...,"exp":...}`: check `app`, `room` and that `exp` (Unix seconds) is in the future. Or skip the crypto and call `POST /apps/APP_ID/waiting_rooms/ROOM/verify`.
 

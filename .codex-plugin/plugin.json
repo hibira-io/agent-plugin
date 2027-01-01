@@ -1,6 +1,6 @@
 {
   "name": "hibira",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "author": {
     "name": "Hibira",
     "email": "support@hibira.io"
@@ -8,7 +8,7 @@
   "homepage": "https://hibira.io/mcp-server",
   "repository": "https://github.com/hibira-io/agent-plugin",
   "license": "MIT",
-  "description": "Hibira realtime for coding agents and ChatGPT: the Hibira MCP server plus skills for wiring channels, push notifications, AI streaming, human approvals, waiting rooms and the Chat API into your app, and adding the Live Chat widget and knowledge base.",
+  "description": "Hibira for ChatGPT and coding agents: run live polls, open waiting rooms for ticket sales, and add realtime updates, chat, push notifications, human approvals and AI streaming to your app. The Hibira MCP server plus a skill for each job.",
   "keywords": [
     "hibira",
     "realtime",
@@ -23,27 +23,28 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Hibira",
-    "shortDescription": "Realtime channels and push",
-    "longDescription": "Hibira is hosted realtime for websites and apps: Pusher-compatible WebSocket channels, push notifications for iOS, Android and browsers, human approvals and virtual waiting rooms. Connect your Hibira account to list and create apps, get the setup guide for your stack with your app's values filled in, send a test event and watch it arrive, check usage, ask a person to approve a step, and run a waiting room for a ticket drop or flash sale. For Hibira Live Chat, read and answer customer conversations, look after the AI knowledge base, connect LINE, Telegram, email or SMS, and add single sign-on from your own admin panel. Skills cover adding live updates to a project, in-app chat, moving from Pusher and wiring push notifications. Hibira asks before creating apps, replying to customers, sending push notifications to real devices or changing a waiting room that people are in. Sign in with your Hibira account.",
+    "shortDescription": "Live polls, queues and updates",
+    "longDescription": "Tell ChatGPT the job, and Hibira does it from the chat.\n\nRun a live poll. \"Coffee or tea?\" becomes a page your audience opens on their phones with a link or a 6-digit code. Nobody has to sign in, and the results move as the votes come in. Word clouds, star ratings and audience questions work the same way.\n\nOpen a waiting room for a ticket sale or product drop. Give the page, the start time and how many people to let in per minute, and you get the link where visitors line up. ChatGPT can also write the check for your site that keeps people from going around the line.\n\nAdd live updates to a site or app: order status, chat, notifications or who is online. You get step-by-step code for Laravel, React, Flutter and many more, with your app's ID, key and host filled in. Moving from Pusher? Keep your client library and change the settings.\n\nAsk a person before a step goes ahead. Hibira makes a link where they approve or reject, and ChatGPT reads the answer.\n\nAnswer customers in Hibira Live Chat. See who is waiting, read the conversation, send a reply and add answers to the knowledge base.\n\nLook after your account: apps, usage, test events, webhooks and push notifications.\n\nWhen you sign in to Hibira, you choose what ChatGPT may read or change. Plans and payments stay on hibira.io.",
     "developerName": "Hibira",
     "category": "Developer Tools",
     "capabilities": [
-      "Read apps and usage",
-      "Create and update apps",
+      "Run live polls and Q&A",
+      "Open waiting rooms",
+      "Add live updates to a site",
       "Send test events",
+      "Ask people to approve",
       "Send push notifications",
-      "Request approvals",
-      "Run waiting rooms",
-      "Answer Live Chat customers"
+      "Answer Live Chat customers",
+      "Read apps and usage"
     ],
     "websiteURL": "https://hibira.io",
     "supportURL": "https://github.com/hibira-io/agent-plugin/issues",
     "privacyPolicyURL": "https://hibira.io/legal/privacy",
     "termsOfServiceURL": "https://hibira.io/legal/terms",
     "defaultPrompt": [
-      "Add live order updates to this app with Hibira.",
-      "Move this project from Pusher to Hibira.",
-      "How much did my Hibira apps use this week?"
+      "Run a Hibira live poll at my talk: coffee or tea? Give me the link people open on their phones.",
+      "Set up a Hibira waiting room for our ticket sale on Friday at noon, letting in 50 people a minute.",
+      "Show me how to add live order updates to my Laravel store with Hibira."
     ],
     "brandColor": "#E5484D",
     "brandColorDark": "#FF6369",

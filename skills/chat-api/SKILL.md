@@ -1,6 +1,6 @@
 ---
 name: chat-api
-description: Add in-app chat with stored history using the Hibira Chat API (beta). Use when building one-to-one or group messaging, support chat, unread counts, read receipts, typing indicators or push for offline users on top of Hibira, or when testing conversations with the MCP chat tools.
+description: Add in-app chat with stored history using the Hibira Chat API (beta). Use when building one-to-one or group messaging, support chat, unread counts, read receipts, typing indicators or push for offline users on top of Hibira, or when testing conversations with the Hibira tools.
 ---
 
 # Hibira Chat API
@@ -9,7 +9,7 @@ The Chat API stores conversations and messages and delivers them over the app's 
 
 ## Check access first
 
-The API is in beta per account. A call to an app without it answers `403 the Chat API is not enabled for this app`. With the MCP server connected, `create_conversation` says so directly and gives the waitlist link (https://hibira.io/chat). Tell the user instead of working around it.
+The API is in beta per account. A call to an app without it answers `403 the Chat API is not enabled for this app`. With the Hibira tools connected, `hibira.create_conversation` says so directly and gives the waitlist link (https://hibira.io/chat). Tell the user instead of working around it.
 
 ## Server side
 
@@ -38,9 +38,11 @@ pusher.user.bind('chat.read', ({ conversation_id, user_id, read_seq }) => markRe
 
 Other events: `chat.conversation`, `chat.message_updated` (edit, delete, reaction), `chat.typing`, `chat.left`, `chat.deleted`. On reconnect, read `after` the last `seq` you have, and re-read the shown messages with `last=n` to pick up edits. For a ready React or plain JS view, use `@hibira-io/chat-ui` (https://hibira.io/guides/chat-ui).
 
-## With the MCP server
+## From this chat
 
-| Tool | Scope | Use |
+These are methods for `hibira_execute`, such as `await hibira.create_conversation({ … })`; `hibira_search` shows their arguments and the rest (moderation, pins, search, calls).
+
+| Method | Needs | Use |
 |---|---|---|
 | `create_conversation` | write | Create a test conversation with members |
 | `send_message` | write | Send as a member; members get `chat.message` live |

@@ -10,7 +10,7 @@ Hibira speaks the Pusher Channels protocol and the Pusher Beams v1 API, so a mig
 ## Steps
 
 1. **Find every Pusher touch point.** Search for `pusher`, `Pusher(`, `PUSHER_`, `Echo`, `beams`, `PushNotifications`, `X-Pusher-Signature`. List clients (browser, mobile), servers, auth routes, webhook handlers and env files before changing anything.
-2. **Get the Hibira app keys.** With the MCP server, `list_apps` / `create_app`, then `get_app` for host and cluster. Otherwise the user copies app ID, key and secret from the Hibira portal.
+2. **Get the Hibira app keys.** With the Hibira tools connected, `hibira_execute` runs `hibira.list_apps({})` or, once the user agrees to a new app, `hibira.create_app({ name })`, then `hibira.get_app({ app_id })` for host and cluster. Otherwise the user copies app ID, key and secret from the Hibira portal.
 3. **Channels clients**: keep the library, add the host. For pusher-js that is `wsHost`, `wsPort: 443`, `wssPort: 443`, `forceTLS: true`, `enabledTransports: ['ws', 'wss']`, and the Hibira cluster. Laravel Echo takes the same options. Flutter apps on `pusher_channels_flutter` move to the `hibira` Dart package, because the official one cannot change its host.
 4. **Channels servers**: keep the SDK, add `host` (and port/TLS where the SDK asks). In Laravel, the `hibira-io/laravel` package and its setup Artisan command set up the `HIBIRA_*` env; projects that keep the `pusher` broadcaster can instead set `PUSHER_HOST`, `PUSHER_PORT=443`, `PUSHER_SCHEME=https`.
 5. **Env**: replace values, keep the variable names the project already uses unless the user wants `HIBIRA_*`. Update the example env file. Never commit real secrets.
@@ -21,4 +21,4 @@ Hibira speaks the Pusher Channels protocol and the Pusher Beams v1 API, so a mig
 
 ## Verify
 
-Publish a test event to a channel a page subscribes to and watch it arrive (MCP `publish_event` with `test: true` + `watch_debug_events`, or the portal Debug console). Check one private or presence channel so the auth route is exercised.
+Publish a test event to a channel a page subscribes to and watch it arrive (with `hibira_execute`: `hibira.publish_event` with `test: true`, or the portal's debug console). Check one private or presence channel so the auth route is exercised.

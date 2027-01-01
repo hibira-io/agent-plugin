@@ -7,7 +7,7 @@ description: Connect a business's own admin panel or back office to Hibira Live 
 
 The business's server signs a short-lived HS256 JWT with the workspace's SSO secret and sends the staff member's browser to `https://hibira.io/portal/live-chat/sso/jwt?jwt=<token>&return_to=/inbox`. Live Chat checks it, creates the agent on their first visit (while a seat is free) and signs them in for 12 hours.
 
-Everything goes through the `hibira` MCP server (`https://hibira.io/mcp`), signed in as a Live Chat **owner or admin**. If the account is in more than one Live Chat workspace, call `list_livechat_workspaces` first and pass `workspace` to each call.
+Everything goes through the `hibira` MCP server (`https://hibira.io/mcp`), signed in as a Live Chat **owner or admin**. If the account is in more than one Live Chat workspace, call `hibira.list_livechat_workspaces({})` first and pass `workspace` to each call. The calls below are methods for `hibira_execute`, such as `await hibira.livechat_sso({ action: 'setup' })`.
 
 ## Steps
 
@@ -20,7 +20,7 @@ Everything goes through the `hibira` MCP server (`https://hibira.io/mcp`), signe
    - `jti`: a new random ID every time; `exp`: at most 5 minutes ahead (the code uses 2).
    - `return_to`: `/inbox`, or `/inbox/<conversation id>` to open one conversation.
 4. **Check before anyone clicks.** Have the project's code (a test or a one-off script) print the claims it fills in for a sample staff member, **before they are signed**, and pass them to `livechat_sso` with `action: check` and `claims`. It says what a real sign-in would do (sign in, link an invited agent, or create one), or what to fix. Repeat until `ok` is true. Never pass or print the signed token or the finished URL: whoever holds it can sign in.
-5. **Try it for real.** Ask the user to click the new link once. This is also what tests the signature. Then `livechat_get` with path `/agents` shows the agent with `via: sso` and their `external_id`.
+5. **Try it for real.** Ask the user to click the new link once. This is also what tests the signature. Then `hibira.livechat_request({ method: 'GET', path: '/agents' })` shows the agent with `via: sso` and their `external_id`.
 6. **Optional: SSO only.** Only if the user asks, and only after a sign-in worked, turn on SSO-only sign-in with `livechat_request`: `POST /settings` with body `{"sso_only": true}` (owner only). Email sign-in then works for the owner only.
 
 ## Rules

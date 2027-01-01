@@ -33,13 +33,13 @@ Make each request easy to decide, and spend fewer of the workspace's monthly req
 - Run the dry run first (`terraform plan -out=tfplan`, `prisma migrate diff`, `--dry-run`) and tell the user what will change, then run the real command once.
 - One command per risky step. Do not chain unrelated risky steps with `&&`, and do not hide them inside scripts or `bash -c`.
 
-## Without the hook: ask with the MCP tool
+## Without the hook: ask with the Hibira tools
 
-When the Hibira MCP server is connected but the hook is not installed (ChatGPT, claude.ai, other agents), ask before the step:
+When the Hibira tools are connected but the hook is not installed (ChatGPT, claude.ai, other agents), ask before the step, with `hibira_execute`:
 
-1. `request_approval` with a title such as `Deploy shop-web to production`, details that hold the exact command, the dry-run summary and how to undo it, and `expires_in_minutes` around 30.
+1. `hibira.request_approval` with a title such as `Deploy shop-web to production`, details that hold the exact command, the dry-run summary and how to undo it, and `expires_in_minutes` around 30.
 2. Give the link to the user to pass to whoever approves (not to approve themselves), or send it with push interests.
-3. Call `get_approval` until the status is `approved`, `rejected` or `expired`. Run the step only on `approved`, exactly as described in the request.
+3. Call `hibira.get_approval` until the status is `approved`, `rejected` or `expired`. Run the step only on `approved`, exactly as described in the request.
 
 ## Setting up the hook
 
